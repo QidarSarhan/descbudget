@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 844" width="1280" height="844" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">DescBudget at a glance</title>
+<desc id="d">Lint Agent Skills and estimate listing budgets. Numbers: 1 standard-library script; 0 runtime dependencies; 2 agent budget profiles; 1024 characters per description.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="844" fill="#1A1F2B"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#E0E5EC" text-anchor="start">DescBudget</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#f9b8d6" text-anchor="start">Lint Agent Skills and estimate listing budgets</text>
+<rect x="60" y="160" width="275" height="159" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#f06aa8" text-anchor="start">1</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#f9b8d6" text-anchor="start">standard-library script</text>
+<rect x="355" y="160" width="275" height="159" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<text x="379" y="232" font-size="60" font-weight="800" fill="#f06aa8" text-anchor="start">0</text>
+<text x="379" y="262" font-size="16.5" font-weight="500" fill="#f9b8d6" text-anchor="start">runtime dependencies</text>
+<rect x="650" y="160" width="275" height="159" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<text x="674" y="232" font-size="60" font-weight="800" fill="#f06aa8" text-anchor="start">2</text>
+<text x="674" y="262" font-size="16.5" font-weight="500" fill="#f9b8d6" text-anchor="start">agent budget profiles</text>
+<rect x="945" y="160" width="275" height="159" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<text x="969" y="232" font-size="60" font-weight="800" fill="#f06aa8" text-anchor="start">1024</text>
+<text x="969" y="262" font-size="16.5" font-weight="500" fill="#f9b8d6" text-anchor="start">characters per</text>
+<text x="969" y="284" font-size="16.5" font-weight="500" fill="#f9b8d6" text-anchor="start">description</text>
+<text x="60" y="371" font-size="24" font-weight="700" fill="#E0E5EC" text-anchor="start">How it works</text>
+<rect x="60" y="393" width="276" height="168" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<circle cx="88" cy="425" r="15" fill="#f06aa8"/>
+<text x="88" y="431" font-size="16" font-weight="700" fill="#1A1F2B" text-anchor="middle">1</text>
+<text x="112" y="431" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">Scan skills</text>
+<text x="80" y="477" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">Read each local SKILL.md as</text>
+<text x="80" y="497" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">data.</text>
+<rect x="354" y="393" width="276" height="168" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<circle cx="382" cy="425" r="15" fill="#f06aa8"/>
+<text x="382" y="431" font-size="16" font-weight="700" fill="#1A1F2B" text-anchor="middle">2</text>
+<text x="406" y="431" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">Validate</text>
+<text x="406" y="456" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">frontmatter</text>
+<text x="374" y="489" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">Check supported YAML, names</text>
+<text x="374" y="509" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">and description length.</text>
+<rect x="649" y="393" width="276" height="168" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<circle cx="677" cy="425" r="15" fill="#f06aa8"/>
+<text x="677" y="431" font-size="16" font-weight="700" fill="#1A1F2B" text-anchor="middle">3</text>
+<text x="701" y="431" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">Estimate listings</text>
+<text x="669" y="477" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">Apply the chosen character</text>
+<text x="669" y="497" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">budgets and show truncation</text>
+<text x="669" y="518" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">or omission.</text>
+<rect x="944" y="393" width="276" height="168" rx="12" fill="#2E2E2E" stroke="#2E2E2E" stroke-width="1.5"/>
+<circle cx="972" cy="425" r="15" fill="#f06aa8"/>
+<text x="972" y="431" font-size="16" font-weight="700" fill="#1A1F2B" text-anchor="middle">4</text>
+<text x="996" y="431" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">Compare</text>
+<text x="996" y="456" font-size="18.5" font-weight="700" fill="#E0E5EC" text-anchor="start">descriptions</text>
+<text x="964" y="489" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">Report similar trigger</text>
+<text x="964" y="509" font-size="15" font-weight="400" fill="#f9b8d6" text-anchor="start">wording using token overlap.</text>
+<text x="60" y="611" font-size="22" font-weight="700" fill="#E0E5EC" text-anchor="start">What it does not do</text>
+<text x="84" y="643" font-size="16" font-weight="400" fill="#f9b8d6" text-anchor="start">YAML checking covers a defined frontmatter subset. Valid YAML outside that subset may require a full YAML</text>
+<text x="84" y="665" font-size="16" font-weight="400" fill="#f9b8d6" text-anchor="start">parser.</text>
+<circle cx="68" cy="638" r="4" fill="#f06aa8"/>
+<text x="84" y="692" font-size="16" font-weight="400" fill="#f9b8d6" text-anchor="start">Listing budgets and allocation are estimates. They cannot prove that an agent will list or load a skill.</text>
+<circle cx="68" cy="687" r="4" fill="#f06aa8"/>
+<text x="84" y="720" font-size="16" font-weight="400" fill="#f9b8d6" text-anchor="start">Token overlap is an editorial signal and cannot establish a routing conflict.</text>
+<circle cx="68" cy="715" r="4" fill="#f06aa8"/>
+<text x="60" y="779" font-size="13" font-weight="400" fill="#f9b8d6" text-anchor="start">Works with: Claude.ai · Claude Code · ChatGPT · OpenAI Codex · Gemini · Gemini CLI ·</text>
+<text x="60" y="797" font-size="13" font-weight="400" fill="#f9b8d6" text-anchor="start">OpenCode · GitHub Copilot · skills CLI · Google Antigravity</text>
+<text x="60" y="820" font-size="13" font-weight="600" fill="#E0E5EC" text-anchor="start">Apache-2.0 · Python 3.11 through 3.14 · standard library only</text>
+</svg>

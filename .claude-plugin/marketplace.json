@@ -1,0 +1,14 @@
+{
+  "name": "descbudget",
+  "description": "DescBudget: Lint Agent Skills and estimate listing budgets",
+  "owner": {
+    "name": "Qidar Sarhan"
+  },
+  "plugins": [
+    {
+      "name": "descbudget",
+      "source": "./",
+      "description": "Lint Agent Skills and estimate listing budgets"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "claude-code": {
+    "context_percent": 1,
+    "entry_cap_chars": 1536,
+    "notes": "Claude Code caps the combined description and when_to_use text. The simulator caps the description it scans and charges the name and separators to the total listing budget.",
+    "unknown_context_chars": null,
+    "evidence": "PARTIAL",
+    "sources": [
+      "https://code.claude.com/docs/en/skills",
+      "https://code.claude.com/docs/en/settings-reference#skilllistingbudgetfraction"
+    ]
+  },
+  "codex": {
+    "context_percent": 2,
+    "entry_cap_chars": null,
+    "unknown_context_chars": 8000,
+    "evidence": "PARTIAL",
+    "sources": [
+      "https://developers.openai.com/codex/skills"
+    ]
+  }
+}

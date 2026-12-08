@@ -1,0 +1,166 @@
+{
+  "name": "descbudget",
+  "slug": "descbudget",
+  "display_name": "DescBudget",
+  "short_description": "Lint Agent Skills and estimate listing budgets",
+  "default_prompt": "Use $descbudget to lint these local skills and estimate their listing costs.",
+  "allow_implicit_invocation": false,
+  "keywords": [
+    "skill-linter",
+    "agent-skills",
+    "context-budget",
+    "offline"
+  ],
+  "repo": "QidarSarhan/descbudget",
+  "facts": {
+    "scripts": {
+      "value": 1,
+      "label": "standard-library script"
+    },
+    "dependencies": {
+      "value": 0,
+      "label": "runtime dependencies"
+    },
+    "agents": {
+      "value": 2,
+      "label": "agent budget profiles"
+    },
+    "description_limit": {
+      "value": 1024,
+      "label": "characters per description"
+    }
+  },
+  "pipeline": [
+    {
+      "title": "Scan skills",
+      "detail": "Read each local SKILL.md as data."
+    },
+    {
+      "title": "Validate frontmatter",
+      "detail": "Check supported YAML, names and description length."
+    },
+    {
+      "title": "Estimate listings",
+      "detail": "Apply the chosen character budgets and show truncation or omission."
+    },
+    {
+      "title": "Compare descriptions",
+      "detail": "Report similar trigger wording using token overlap."
+    }
+  ],
+  "limits": [
+    "YAML checking covers a defined frontmatter subset. Valid YAML outside that subset may require a full YAML parser.",
+    "Listing budgets and allocation are estimates. They cannot prove that an agent will list or load a skill.",
+    "Token overlap is an editorial signal and cannot establish a routing conflict."
+  ],
+  "limits_ar": [
+    "يغطي الفحص مجموعة محددة من صيغ ترويسة YAML. قد تحتاج الصيغ الأخرى إلى محلّل YAML كامل.",
+    "أحجام القوائم وطريقة توزيع المساحة تقديرية، ولا تثبت أن الوكيل سيعرض مهارة بعينها أو يحمّلها.",
+    "تشابه الكلمات يساعد في مراجعة الأوصاف، لكنه لا يثبت أن الوكيل سيخلط بين المهارات."
+  ],
+  "evidence": {
+    "description": {
+      "status": "PARTIAL",
+      "sources": [
+        "https://agentskills.io/specification"
+      ],
+      "test": "tests/test_requirements.py::Requirements::test_description_length_and_type"
+    },
+    "claude-code": {
+      "status": "PARTIAL",
+      "sources": [
+        "https://code.claude.com/docs/en/skills",
+        "https://code.claude.com/docs/en/settings-reference#skilllistingbudgetfraction"
+      ],
+      "test": "tests/test_requirements.py::Requirements::test_budget_profiles_and_overrides"
+    },
+    "codex": {
+      "status": "PARTIAL",
+      "sources": [
+        "https://developers.openai.com/codex/skills"
+      ],
+      "test": "tests/test_requirements.py::Requirements::test_budget_profiles_and_overrides"
+    },
+    "allocation": {
+      "status": "UNVERIFIED",
+      "sources": [
+        "skills/descbudget/references/cli.md"
+      ],
+      "test": "tests/test_requirements.py::Requirements::test_simulation"
+    },
+    "collisions": {
+      "status": "UNVERIFIED",
+      "sources": [
+        "skills/descbudget/scripts/collision_rules.json"
+      ],
+      "test": "tests/test_collisions.py::CollisionTests::test_prototype_outcomes_and_evidence",
+      "agents": {
+        "claude-code": "official",
+        "codex": "official",
+        "copilot-cli": "derived",
+        "gemini-cli": "derived",
+        "hermes": "derived",
+        "antigravity": "derived",
+        "cursor": "unknown",
+        "opencode": "unknown"
+      }
+    },
+    "overlap": {
+      "status": "UNVERIFIED",
+      "sources": [
+        "skills/descbudget/references/cli.md"
+      ],
+      "test": "tests/test_requirements.py::Requirements::test_overlap_threshold"
+    }
+  },
+  "story": {
+    "problem": "A malformed skill description can prevent discovery, and long listings consume context.",
+    "gap": "Agent budgets differ and similar descriptions make trigger wording harder to distinguish.",
+    "solution": "DescBudget checks local skill metadata and models the listing before installation.",
+    "value": [
+      {
+        "title": "Catch malformed descriptions",
+        "detail": "Flag colon and hash patterns that need quoting."
+      },
+      {
+        "title": "Estimate listing space",
+        "detail": "Compare full and listed character counts for each skill."
+      },
+      {
+        "title": "Review trigger wording",
+        "detail": "Find descriptions with shared tokens for editorial review."
+      }
+    ],
+    "motivation": "Review changes to skill descriptions alongside their estimated listing cost."
+  },
+  "story_ar": {
+    "problem": "قد تمنع الترويسة غير الصالحة اكتشاف المهارة، وتستهلك القوائم الطويلة مساحة من السياق.",
+    "gap": "تختلف ميزانيات السياق بين الوكلاء، وقد يصعب التفريق بين أوصاف المهارات المتشابهة.",
+    "solution": "يفحص DescBudget ترويسات المهارات محليًا ويقدّر حجم قائمتها قبل التثبيت.",
+    "value": [
+      {
+        "title": "اكتشاف أخطاء الوصف",
+        "detail": "ينبّه إلى المواضع التي تحتاج إلى علامات اقتباس."
+      },
+      {
+        "title": "تقدير مساحة القائمة",
+        "detail": "يقارن عدد المحارف قبل تطبيق الميزانية وبعده."
+      },
+      {
+        "title": "مراجعة العبارات المشتركة",
+        "detail": "يعرض الكلمات المشتركة بين الأوصاف لتسهيل مراجعتها."
+      }
+    ],
+    "motivation": "راجع وصف كل مهارة مع تقدير مقدار المساحة التي يشغلها في القائمة."
+  },
+  "brand": {
+    "background": "#1A1F2B",
+    "surface": "#2E2E2E",
+    "primary": "#f06aa8",
+    "text": "#E0E5EC",
+    "muted": "#f9b8d6",
+    "on_primary": "#1A1F2B",
+    "accent": "#f06aa8",
+    "family_line": false
+  }
+}

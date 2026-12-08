@@ -1,0 +1,11 @@
+{
+ "_note": "Per-agent same-name collision rules. 'evidence' is official|single-agent|none.",
+ "claude-code": {"collision": "user-wins", "evidence": "official", "user_dir": "~/.claude/skills", "project_dir": ".claude/skills"},
+ "codex": {"collision": "both-listed", "evidence": "official", "user_dir": "~/.agents/skills", "project_dir": ".agents/skills"},
+ "copilot-cli": {"collision": "project-wins", "evidence": "single-agent", "user_dir": "~/.copilot/skills", "project_dir": ".github/skills"},
+ "gemini-cli": {"collision": "project-wins", "evidence": "single-agent", "user_dir": "~/.gemini/skills", "project_dir": ".gemini/skills"},
+ "hermes": {"collision": "project-wins", "evidence": "single-agent", "user_dir": "~/.hermes/skills", "project_dir": ".hermes/skills"},
+ "antigravity": {"collision": "project-wins", "evidence": "single-agent", "user_dir": "~/.gemini/config/skills", "project_dir": ".agents/skills"},
+ "cursor": {"collision": "undefined", "evidence": "none", "user_dir": "~/.cursor/skills", "project_dir": ".cursor/skills"},
+ "opencode": {"collision": "undefined", "evidence": "none", "user_dir": "~/.config/opencode/skills", "project_dir": ".opencode/skills"}
+}

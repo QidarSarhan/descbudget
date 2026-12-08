@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Lint local Agent Skill frontmatter and estimate listing budgets."""
+import argparse
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import combinations
+import json
+from pathlib import Path
+import re
+import stat
+import sys
+
+NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+KEY = re.compile(r"([a-zA-Z0-9_-]+):(?:[ \t]+(.*)|$)")
+TOKEN = re.compile(r"[^\W_]+")
+BLOCK = re.compile(r"([|>])([+-]?)(?:[ \t]+#.*)?")
+DESCRIPTION_LIMIT = 1024
+LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)")
+IO_REPARSE_TAG_SYMLINK = 0xA000000C
+IO_REPARSE_TAG_MOUNT_POINT = 0xA0000003
+RULES_PATH = Path(__file__).with_name("agent_rules.json")
+COLLISION_RULES_PATH = Path(__file__).with_name("collision_rules.json")
+COLLISION_EVIDENCE = {"official": "official", "single-agent": "derived", "none": "unknown"}
+
+
+class FrontmatterError(ValueError):
+    pass
+
+
+def scalar(value, description=False):
+    if not value or value.startswith("#"):
+        return None
+    if value.startswith("'"):
+        match = re.fullmatch(r"'((?:[^']|'')*)'(?:[ \t]+#.*)?", value)
+        if match:
+            return match[1].replace("''", "'")
+        raise FrontmatterError("invalid single-quoted scalar")
+    if value.startswith('"'):
+        try:
+            decoded, end = json.JSONDecoder().raw_decode(value)
+        except json.JSONDecodeError:
+            raise FrontmatterError("invalid double-quoted scalar or unsupported YAML escape") from None
+        if ((value[end:] and not re.fullmatch(r"[ \t]+#.*", value[end:]))
+                or any(0xD800 <= ord(char) <= 0xDFFF for char in decoded)):
+            raise FrontmatterError("invalid double-quoted scalar")
+        return decoded
+    if description and re.search(r"[ \t]#", value):
+        raise FrontmatterError('quote the description to include " #"')
+    value = re.split(r"[ \t]+#", value, maxsplit=1)[0].rstrip()
+    if re.search(r":(?:[ \t]|$)", value):
+        raise FrontmatterError("quote plain scalars containing a colon before whitespace or at the end")
+    if value[0] in "!&*{}[],|>@%\x60" or re.match(r"[-?:](?:[ \t]|$)", value):
+        raise FrontmatterError("unsupported YAML scalar or collection")
+    if re.fullmatch(
+        r"(?i:~|null|true|false|[+-]?(?:0x[0-9a-f]+|0o[0-7]+|"
+        r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?[0-9]+)?|\.inf|\.nan))",
+        value,
+    ):
+        return None
+    return value
+
+
+def block_scalar(lines, style, chomp):
+    nonblank = [line for line in lines if line.strip()]
+    indent = len(nonblank[0]) - len(nonblank[0].lstrip(" ")) if nonblank else 0
+    if nonblank and (not indent or any(not line.startswith(" " * indent) for line in nonblank)):
+        raise FrontmatterError("inconsistent block scalar indentation")
+    content = [line[indent:] if line.strip() else "" for line in lines]
+    parts = []
+    previous = ""
+    for i, line in enumerate(content):
+        following = content[i + 1] if i + 1 < len(content) else ""
+        separator = "\n"
+        if style == ">" and following and not following.startswith((" ", "\t")):
+            if line and not line.startswith((" ", "\t")):
+                separator = " "
+            elif not line and previous and not previous.startswith((" ", "\t")):
+                separator = ""
+        if line:
+            previous = line
+        parts.append(line + separator)
+    result = "".join(parts)
+    if chomp == "+":
+        return result
+    stripped = result.rstrip("\n")
+    return stripped + "\n" if chomp == "" and stripped else stripped
+
+
+def parse_metadata(lines):
+    indent = None
+    fields = {}
+    for line in lines:
+        if not line.strip():
+            continue
+        content = line.lstrip(" \t")
+        current = len(line) - len(content)
+        if "\t" in line[:current]:
+            raise FrontmatterError("tab indentation in metadata")
+        if content.startswith("#"):
+            continue
+        if indent is None:
+            indent = current
+        match = KEY.fullmatch(content.rstrip())
+        if not current or current != indent or not match or match[1] in fields:
+            raise FrontmatterError("invalid or duplicate metadata mapping entry")
+        fields[match[1]] = scalar(match[2])
+    return fields
+
+
+def parse_frontmatter(text):
+    """Read a flat YAML mapping with an optional metadata scalar mapping."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    if lines[0].rstrip(" \t") != "---":
+        raise FrontmatterError("missing opening frontmatter delimiter")
+    end = next((i for i in range(1, len(lines)) if lines[i].rstrip(" \t") == "---"), None)
+    if end is None:
+        raise FrontmatterError("missing closing frontmatter delimiter")
+    if any(re.search(r"[\x00-\x08\x0a-\x1f\x7f-\x84\x86-\x9f\ufffe\uffff]", line) for line in lines[1:end]):
+        raise FrontmatterError("invalid control character in frontmatter")
+    fields = {}
+    i = 1
+    while i < end:
+        line = lines[i]
+        i += 1
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = KEY.fullmatch(line.rstrip())
+        if not match:
+            raise FrontmatterError(f"line {i}: expected a top-level key and colon")
+        key, value = match[1], match[2] or ""
+        if key in fields:
+            raise FrontmatterError(f"line {i}: duplicate key {key}")
+        block = BLOCK.fullmatch(value)
+        if block or (key == "metadata" and (not value or value.startswith("#"))):
+            start = i
+            while i < end and (not lines[i].strip() or lines[i].startswith((" ", "\t"))):
+                i += 1
+            if block:
+                fields[key] = block_scalar(lines[start:i], *block.groups())
+            else:
+                fields[key] = parse_metadata(lines[start:i])
+        else:
+            fields[key] = scalar(value, description=key == "description")
+    return fields
+
+
+@dataclass(frozen=True)
+class Skill:
+    name: str
+    description: str
+
+
+def is_link(info):
+    return stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", None) in (
+        IO_REPARSE_TAG_SYMLINK, IO_REPARSE_TAG_MOUNT_POINT,
+    )
+
+
+def skill_directories(root):
+    for path in sorted(root.iterdir(), key=lambda path: path.name):
+        if path.name.startswith("."):
+            continue
+        try:
+            info = path.lstat()
+        except OSError:
+            continue
+        if stat.S_ISDIR(info.st_mode) and not is_link(info):
+            yield path
+
+
+def is_regular_skill_file(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    return stat.S_ISREG(info.st_mode) and not is_link(info)
+
+
+def matches_folder(name, directory):
+    if name == directory.name:
+        return True
+    if name != directory.name.casefold():
+        return False
+    candidate = directory.with_name(name)
+    try:
+        return not is_link(candidate.lstat()) and candidate.samefile(directory)
+    except OSError:
+        return False
+
+
+def lint_skill(directory):
+    path = directory / "SKILL.md"
+    try:
+        if not is_regular_skill_file(path):
+            return None, [("file", "expected a regular SKILL.md file")]
+        text = path.read_text(encoding="utf-8-sig")
+        fields = parse_frontmatter(text)
+    except FileNotFoundError:
+        return None, [("file", "expected a regular SKILL.md file")]
+    except OSError as exc:
+        return None, [("file", str(exc))]
+    except (FrontmatterError, UnicodeError) as exc:
+        return None, [("frontmatter", str(exc))]
+    name = fields.get("name")
+    description = fields.get("description")
+    issues = []
+    if not isinstance(name, str) or not 1 <= len(name) <= 64 or not NAME.fullmatch(name):
+        issues.append(("name", "use 1–64 lowercase ASCII letters, digits and single separating hyphens"))
+    if isinstance(name, str) and not matches_folder(name, directory):
+        issues.append(("folder", "name must match the enclosing folder"))
+    if not isinstance(description, str) or not description.strip() or len(description) > DESCRIPTION_LIMIT:
+        issues.append(("description", f"use a non-blank string of at most {DESCRIPTION_LIMIT} characters"))
+    for rel in LINK.findall(text):
+        if not (directory / rel.split("#")[0]).exists():
+            issues.append(("LINT-004", f"relative link not found: {rel}"))
+    return (None if issues else Skill(name, description)), issues
+
+
+def overlaps(skills, threshold):
+    findings = []
+    token_sets = [(skill.name, set(TOKEN.findall(skill.description.casefold()))) for skill in skills]
+    for (left, a), (right, b) in combinations(token_sets, 2):
+        shared = a & b
+        if shared and Fraction(len(shared), len(a | b)) >= threshold:
+            findings.append({"skills": [left, right], "score": len(shared) / len(a | b),
+                             "shared_tokens": sorted(shared)})
+    return findings
+
+
+def simulate(skills, budget, entry_cap):
+    """Count '- NAME: DESCRIPTION\n' and allocate remaining space evenly."""
+    headers = [len(skill.name) + 5 for skill in skills]
+    demand = [
+        len(skill.description) if entry_cap is None else min(len(skill.description), entry_cap)
+        for skill in skills
+    ]
+    remaining = budget
+    selected = []
+    for i, header in enumerate(headers):
+        if header <= remaining:
+            selected.append(i)
+            remaining -= header
+
+    allocations = {}
+    order = sorted(selected, key=lambda i: (demand[i], i))
+    for offset, i in enumerate(order):
+        share = remaining // (len(order) - offset)
+        allocations[i] = min(share, demand[i])
+        remaining -= allocations[i]
+
+    rows = []
+    counts = {"included": 0, "truncated": 0, "dropped": 0}
+    for i, skill in enumerate(skills):
+        full = headers[i] + len(skill.description)
+        used = headers[i] + allocations[i] if i in allocations else 0
+        status = "dropped" if not used else "truncated" if used < full else "included"
+        counts[status] += 1
+        rows.append({"name": skill.name, "status": status, "full_chars": full, "listed_chars": used})
+    return {"total_chars": sum(row["listed_chars"] for row in rows),
+            "requested_chars": sum(row["full_chars"] for row in rows), "counts": counts, "skills": rows}
+
+
+def bounded_fraction(value):
+    try:
+        result = Fraction(value)
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError("expected a number between 0 and 1") from None
+    if not 0 <= result <= 1:
+        raise argparse.ArgumentTypeError("expected a number between 0 and 1")
+    return result
+
+
+def nonnegative(value):
+    result = int(value)
+    if result < 0:
+        raise argparse.ArgumentTypeError("expected a nonnegative integer")
+    return result
+
+
+def collisions(project_root, user_root):
+    """Compare validated skill names across the project and user roots."""
+    def names(root):
+        result = set()
+        for directory in skill_directories(root):
+            skill, _ = lint_skill(directory)
+            if skill is not None:
+                result.add(skill.name)
+        return result
+
+    try:
+        rules = json.loads(COLLISION_RULES_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ValueError(f"missing collision rules file: {COLLISION_RULES_PATH}") from None
+    return [
+        {"skill": name, "agent": agent, "rule": "LINT-005", "collision": rule["collision"],
+         "evidence": COLLISION_EVIDENCE[rule["evidence"]], "prototype_evidence": rule["evidence"]}
+        for name in sorted(names(project_root) & names(user_root))
+        for agent, rule in rules.items() if not agent.startswith("_")
+    ]
+
+
+def report(args, rules):
+    skills, issues = [], []
+    for directory in skill_directories(args.skills_dir):
+        skill, findings = lint_skill(directory)
+        issues.extend({"skill": directory.name, "rule": rule, "message": message}
+                      for rule, message in findings)
+        if skill:
+            skills.append(skill)
+
+    agents = {}
+    for agent in args.agent or sorted(rules):
+        rule = rules[agent]
+        budget = getattr(args, agent.replace("-", "_") + "_budget_chars", None)
+        basis = "override"
+        if budget is None and args.context_tokens:
+            budget = args.context_tokens * args.chars_per_token * rule["context_percent"] // 100
+            basis = "context estimate"
+        if budget is None:
+            budget = rule["unknown_context_chars"]
+            basis = "unknown-context fallback" if budget is not None else "context required"
+        cap = rule["entry_cap_chars"]
+        cap_overridden = agent == "claude-code" and args.claude_entry_cap_chars is not None
+        if cap_overridden:
+            cap = args.claude_entry_cap_chars
+        agents[agent] = {
+            "rule": rule, "budget_basis": basis, "budget_chars": budget, "entry_cap_chars": cap,
+            "entry_cap_overridden": cap_overridden,
+            "simulation": None if budget is None else simulate(skills, budget, cap),
+        }
+    return {"issues": issues, "agents": agents, "overlaps": overlaps(skills, args.overlap_threshold),
+            "context_tokens": args.context_tokens or None, "chars_per_token": args.chars_per_token,
+            "overlap_threshold": float(args.overlap_threshold), "allocation_evidence": "UNVERIFIED",
+            "overlap_evidence": "UNVERIFIED", "description_limit_evidence": "PARTIAL"}
+
+
+def configure_output_streams():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
+
+
+def print_report(result):
+    configure_output_streams()
+    for issue in result["issues"]:
+        print("{skill}: {rule}: {message}".format(**issue))
+    print(f'{len(result["issues"])} lint finding(s)')
+    print("Listing estimates [allocation: UNVERIFIED]")
+    for agent, estimate in result["agents"].items():
+        print(f'{agent} [{estimate["rule"]["evidence"]}] ({estimate["budget_basis"]})')
+        simulation = estimate["simulation"]
+        if simulation is None:
+            print("  Supply context tokens or an explicit character budget.")
+            continue
+        print(f'  {simulation["total_chars"]}/{estimate["budget_chars"]} chars listed '
+              f'({simulation["requested_chars"]} before limits, description cap {estimate["entry_cap_chars"]})')
+        print("  {included} included, {truncated} truncated, {dropped} dropped".format(**simulation["counts"]))
+        for row in simulation["skills"]:
+            print("  {name}: {status} ({listed_chars}/{full_chars} chars)".format(**row))
+    for pair in result["overlaps"]:
+        print(f'Overlap advice [UNVERIFIED]: {" / ".join(pair["skills"])} ({pair["score"]:.3f}) '
+              f'shared tokens: {", ".join(pair["shared_tokens"])}')
+    if "collisions" in result:
+        for finding in result["collisions"]:
+            print("{rule} {skill}: {agent}: {collision} "
+                  "[evidence: {evidence}, prototype: {prototype_evidence}]".format(**finding))
+        print(f'{len(result["collisions"])} collision finding(s)')
+
+
+def main(argv=None):
+    configure_output_streams()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("skills_dir", type=Path)
+    parser.add_argument("--context-tokens", type=nonnegative, default=0, help="0 means unknown")
+    parser.add_argument("--chars-per-token", type=nonnegative, default=4)
+    parser.add_argument("--agent", choices=("claude-code", "codex"), action="append")
+    parser.add_argument("--claude-code-budget-chars", type=nonnegative)
+    parser.add_argument("--claude-entry-cap-chars", type=nonnegative, help="Claude Code description cap")
+    parser.add_argument("--codex-budget-chars", type=nonnegative)
+    parser.add_argument("--overlap-threshold", type=bounded_fraction, default=Fraction(3, 5))
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--user-root", type=Path, help="compare against this user skill directory for all collision agents")
+    parser.add_argument("--strict", action="store_true", help="fail on truncation, dropped skills or reported collisions")
+    args = parser.parse_args(argv)
+    if not args.chars_per_token:
+        parser.error("--chars-per-token must be positive")
+    try:
+        rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+        result = report(args, rules)
+        if args.user_root is not None:
+            result["collisions"] = collisions(args.skills_dir, args.user_root)
+    except (OSError, ValueError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}, indent=2))
+        else:
+            print(f"descbudget: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print_report(result)
+    if args.strict:
+        if result.get("collisions"):
+            return 1
+        for estimate in result["agents"].values():
+            simulation = estimate["simulation"]
+            if simulation and (simulation["counts"]["truncated"] or simulation["counts"]["dropped"]):
+                return 1
+    return 1 if result["issues"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
