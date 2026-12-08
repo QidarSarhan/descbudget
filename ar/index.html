@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DescBudget - افحص مهارات Agent Skills وقدّر مساحة سردها</title>
+<meta name="description" content="فحص ترويسات مهارات Agent Skills دون اتصال، وتقدير مساحة السرد في Claude Code وCodex، ونصائح لتشابه الأوصاف.">
+<link rel="canonical" href="https://qidarsarhan.github.io/descbudget/ar/"><link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/descbudget/"><link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/descbudget/ar/"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta property="og:title" content="DescBudget"><meta property="og:description" content="افحص مهارات Agent Skills وقدّر مساحة سردها دون اتصال."><meta property="og:url" content="https://qidarsarhan.github.io/descbudget/ar/">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1A1F2B;color:#E0E5EC;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}main{max-width:50rem;margin:0 auto;padding:2rem 1.25rem 4rem}a{color:#f9b8d6}a:focus-visible{outline:3px solid #f06aa8;outline-offset:2px}h1{font-size:2.2rem;margin:.4rem 0}h2{margin-top:2.2rem;border-inline-start:4px solid #f06aa8;padding-inline-start:.7rem}code,pre{background:#2E2E2E;border-radius:.4rem}code{padding:.1rem .35rem}pre{padding:1rem;overflow:auto}pre code{padding:0;background:none}.lead{color:#f9b8d6;font-size:1.1rem}.nav{display:flex;gap:1rem;flex-wrap:wrap}li{margin:.4rem 0}.status{background:#2E2E2E;border-radius:.5rem;padding:1rem}</style>
+</head>
+<body><main>
+<nav class="nav" aria-label="الموقع"><a href="https://github.com/QidarSarhan/descbudget">GitHub</a><a href="https://skills.sh/QidarSarhan/descbudget">skills.sh</a><a href="https://github.com/QidarSarhan/descbudget/releases">الإصدارات</a><a href="../">English</a></nav>
+<h1>DescBudget</h1>
+<p class="lead">يفحص ترويسة ملفات مهارات Agent Skills ويقدّر المساحة التي تشغلها أوصافها في قائمة المهارات لدى الوكيل. يعمل دون اتصال، بسكربت Python واحد بالمكتبة القياسية ودون اعتماديات وقت التشغيل.</p>
+<h2>ماذا يفعل</h2>
+<ol><li><strong>مسح المهارات.</strong> يقرأ كل ملف <code>SKILL.md</code> محلي بوصفه بيانات.</li><li><strong>فحص الترويسة.</strong> يتحقق من مجموعة محددة من YAML ومن الأسماء وطول الوصف.</li><li><strong>تقدير القائمة.</strong> يطبّق ميزانيات الأحرف المختارة ويُظهر القطع أو الحذف.</li><li><strong>مقارنة الأوصاف.</strong> يُبلغ عن تشابه صياغة المحفّزات بالاعتماد على تقاطع الرموز (tokens).</li></ol>
+<h2>مثال</h2>
+<p>تشغيل مسجّل على ثلاثة مجلدات مهارات حقيقية (ddlgate وjoistgate وmaskkeep) بتاريخ 2026-12-08:</p>
+<pre dir="ltr"><code>python3 -I skills/descbudget/scripts/skill_lint.py ./skills --context-tokens 128000
+0 lint finding(s)
+claude-code [PARTIAL] (context estimate)
+  1758/5120 chars listed (1758 before limits, description cap 1536)
+  3 included, 0 truncated, 0 dropped
+codex [PARTIAL] (context estimate)
+  1758/10240 chars listed (1758 before limits, description cap None)
+  3 included, 0 truncated, 0 dropped</code></pre>
+<h2>التثبيت</h2>
+<pre dir="ltr"><code>npx skills add QidarSarhan/descbudget</code></pre>
+<p>أدوات أخرى: راجع مجلد <code>vendors/</code> في المستودع.</p>
+<h2>الحدود</h2>
+<ul><li>فحص YAML يغطي مجموعة محددة من الترويسة، وقد يتطلب YAML صالح خارجها محلّلاً كاملاً.</li><li>ميزانيات السرد والتوزيع تقديرات، ولا تثبت أن الوكيل سيسرد المهارة أو يحمّلها.</li><li>تقاطع الرموز إشارة تحريرية ولا يثبت وجود تعارض في التوجيه.</li></ul>
+<h2>الحالة</h2>
+<div class="status"><p>سلسلة الإصدارات العامة الأولى هي v0.1.x. لم يمر اسم المشروع بفحص رسمي للعلامات التجارية ولا يُدّعى أي تصريح بخلوّه. لم يُتحقَّق بعد من التثبيت الحي في جلسة وكيل حية. لم تُجرَ مراجعة أمنية مستقلة.</p></div>
+</main></body></html>

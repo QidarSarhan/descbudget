@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DescBudget - lint Agent Skills and estimate listing budgets</title>
+<meta name="description" content="Offline Agent Skill frontmatter checks, listing budget estimates for Claude Code and Codex, and description overlap advice.">
+<link rel="canonical" href="https://qidarsarhan.github.io/descbudget/"><link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/descbudget/ar/"><link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/descbudget/"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="DescBudget"><meta property="og:description" content="Lint Agent Skills and estimate listing budgets, offline."><meta property="og:url" content="https://qidarsarhan.github.io/descbudget/">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1A1F2B;color:#E0E5EC;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}main{max-width:50rem;margin:0 auto;padding:2rem 1.25rem 4rem}a{color:#f9b8d6}a:focus-visible{outline:3px solid #f06aa8;outline-offset:2px}h1{font-size:2.2rem;margin:.4rem 0}h2{margin-top:2.2rem;border-inline-start:4px solid #f06aa8;padding-inline-start:.7rem}code,pre{background:#2E2E2E;border-radius:.4rem}code{padding:.1rem .35rem}pre{padding:1rem;overflow:auto}pre code{padding:0;background:none}.lead{color:#f9b8d6;font-size:1.1rem}.nav{display:flex;gap:1rem;flex-wrap:wrap}li{margin:.4rem 0}.status{background:#2E2E2E;border-radius:.5rem;padding:1rem}</style>
+</head>
+<body><main>
+<nav class="nav" aria-label="Site"><a href="https://github.com/QidarSarhan/descbudget">GitHub</a><a href="https://skills.sh/QidarSarhan/descbudget">skills.sh</a><a href="https://github.com/QidarSarhan/descbudget/releases">Releases</a><a href="ar/">العربية</a></nav>
+<h1>DescBudget</h1>
+<p class="lead">Lint Agent Skill frontmatter and estimate how much space your skill descriptions take in an agent's skill listing. Offline, one standard-library Python script, no runtime dependencies.</p>
+<h2>What it does</h2>
+<ol><li><strong>Scan skills.</strong> Reads each local <code>SKILL.md</code> as data.</li><li><strong>Validate frontmatter.</strong> Checks a defined YAML subset, names and description length.</li><li><strong>Estimate listings.</strong> Applies the chosen character budgets and shows truncation or omission.</li><li><strong>Compare descriptions.</strong> Reports similar trigger wording using token overlap.</li></ol>
+<h2>Example</h2>
+<p>Recorded run on three real skill folders (ddlgate, joistgate, maskkeep), 2026-12-08:</p>
+<pre dir="ltr"><code>python3 -I skills/descbudget/scripts/skill_lint.py ./skills --context-tokens 128000
+0 lint finding(s)
+claude-code [PARTIAL] (context estimate)
+  1758/5120 chars listed (1758 before limits, description cap 1536)
+  3 included, 0 truncated, 0 dropped
+codex [PARTIAL] (context estimate)
+  1758/10240 chars listed (1758 before limits, description cap None)
+  3 included, 0 truncated, 0 dropped</code></pre>
+<h2>Install</h2>
+<pre dir="ltr"><code>npx skills add QidarSarhan/descbudget</code></pre>
+<p>Other tools: see the <code>vendors/</code> folder in the repository.</p>
+<h2>Limits</h2>
+<ul><li>YAML checking covers a defined frontmatter subset. Valid YAML outside that subset may require a full YAML parser.</li><li>Listing budgets and allocation are estimates. They cannot prove that an agent will list or load a skill.</li><li>Token overlap is an editorial signal and cannot establish a routing conflict.</li></ul>
+<h2>Status</h2>
+<div class="status"><p>First public release series is v0.1.x. The project name has not been through an official trademark search, and no trademark clearance is claimed. Live client installation is not yet verified in a live agent session. No independent security review has been done.</p></div>
+</main></body></html>
