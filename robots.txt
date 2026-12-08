@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qidarsarhan.github.io/descbudget/sitemap.xml
+Sitemap: https://qidarsarhan.github.io/sitemap.xml

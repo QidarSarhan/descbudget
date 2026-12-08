@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="76" height="84" viewBox="0 0 76 84" color="#f06aa8" role="img"><title>DescBudget</title><path fill="currentColor" d="M8 14h60v12H8zM8 36h42v12H8zM8 58h26v12H8z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect width="16" height="16" rx="2" fill="#f4efe3"/>
+  <path d="M1 5h14v6H1z" fill="#cfc6b0"/>
+  <path d="M1 5h4v6H1zm5 0h4v6H6z" fill="#2230d8"/>
+  <path d="M10 3h3v10h-3z" fill="#14131a"/>
+  <path d="M11 4h1v8h-1z" fill="#ffd400"/>
+</svg>

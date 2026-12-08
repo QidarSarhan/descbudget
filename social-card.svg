@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">DescBudget — Check skill descriptions. See what fits.</title>
+  <defs>
+    <pattern id="ticks" width="24" height="22" patternUnits="userSpaceOnUse">
+      <path d="M.5 0v12" stroke="#55524a"/>
+    </pattern>
+    <pattern id="overflow" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M1 0v8" stroke="#55524a" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#f4efe3" d="M0 0h1200v630H0z"/>
+  <path fill="#fbf8ef" stroke="#cfc6b0" d="M640 76h488v478H640z"/>
+  <path d="M640 76h488M72 554h1056" stroke="#2230d8"/>
+  <path d="M72 554h1056v22H72zM670 343h432v22H670z" fill="url(#ticks)"/>
+  <text x="72" y="132" fill="#2230d8" font-family="Consolas, monospace" font-size="24">DescBudget</text>
+  <text x="72" y="238" fill="#14131a" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="700">Check skill</text>
+  <text x="72" y="313" fill="#14131a" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="700">descriptions.</text>
+  <text x="72" y="395" fill="#2230d8" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="700">See what fits.</text>
+  <text x="72" y="478" fill="#55524a" font-family="Segoe UI, Arial, sans-serif" font-size="25">Offline linting and listing estimates</text>
+  <text x="670" y="132" fill="#2230d8" font-family="Consolas, monospace" font-size="22">FICTIONAL RUN</text>
+  <text x="670" y="236" fill="#14131a" font-family="Consolas, monospace" font-size="75" font-weight="700">64 / 96</text>
+  <path d="M684 268h-14v70h14m404-70h14v70h-14" fill="none" stroke="#55524a" stroke-width="2"/>
+  <path d="M689 284h45v38h-45zm51 0h45v38h-45zm51 0h45v38h-45zm51 0h45v38h-45zm51 0h45v38h-45z" fill="#2230d8"/>
+  <path d="M940 274h8v58h-8z" fill="#ffd400" stroke="#14131a" stroke-width="2"/>
+  <path d="M950 284h42v38h-42zm48 0h42v38h-42zm48 0h38v38h-38z" fill="url(#overflow)"/>
+  <text x="670" y="402" fill="#0a7d4b" font-family="Consolas, monospace" font-size="22">Fits</text>
+  <text x="1101" y="402" text-anchor="end" fill="#2230d8" font-family="Consolas, monospace" font-size="22">Overflow</text>
+</svg>
