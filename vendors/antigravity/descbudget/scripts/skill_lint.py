@@ -15,7 +15,26 @@ KEY = re.compile(r"([a-zA-Z0-9_-]+):(?:[ \t]+(.*)|$)")
 TOKEN = re.compile(r"[^\W_]+")
 BLOCK = re.compile(r"([|>])([+-]?)(?:[ \t]+#.*)?")
 DESCRIPTION_LIMIT = 1024
-LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)")
+LINK = re.compile(
+    r"\]\((?!https?://|#|mailto:)([^)\s]+)"
+    r"(?:[ \t]+(?:\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'))?[ \t]*\)"
+)
+BT = chr(96)
+FENCE = re.compile(r"^ {0,3}(" + BT + r"{3,}(?!" + BT + r")|~{3,})(.*)$")
+INLINE_CODE = re.compile(
+    "(?<!" + BT + ")(" + BT + "+)(?!" + BT + ").*?(?<!" + BT + r")\1(?!" + BT + ")",
+    re.DOTALL,
+)
+PERCENT = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
+
+
+def unquote(text):
+    """Decode percent-encoded UTF-8 bytes without importing network modules."""
+    return PERCENT.sub(
+        lambda m: bytes.fromhex(m.group().replace("%", "")).decode("utf-8", "replace"), text
+    )
+
+
 IO_REPARSE_TAG_SYMLINK = 0xA000000C
 IO_REPARSE_TAG_MOUNT_POINT = 0xA0000003
 RULES_PATH = Path(__file__).with_name("agent_rules.json")
@@ -188,6 +207,25 @@ def matches_folder(name, directory):
         return False
 
 
+def relative_links(text):
+    """Find relative link destinations outside fenced and inline code."""
+    prose = []
+    fence = None
+    for line in text.splitlines():
+        match = FENCE.match(line)
+        if fence is not None:
+            if (match and match[1][0] == fence[0] and len(match[1]) >= len(fence)
+                    and not match[2].strip()):
+                fence = None
+        elif match and (match[1][0] == "~" or BT not in match[2]):
+            yield from LINK.findall(INLINE_CODE.sub(" ", "\n".join(prose)))
+            prose.clear()
+            fence = match[1]
+        else:
+            prose.append(line)
+    yield from LINK.findall(INLINE_CODE.sub(" ", "\n".join(prose)))
+
+
 def lint_skill(directory):
     path = directory / "SKILL.md"
     try:
@@ -210,8 +248,18 @@ def lint_skill(directory):
         issues.append(("folder", "name must match the enclosing folder"))
     if not isinstance(description, str) or not description.strip() or len(description) > DESCRIPTION_LIMIT:
         issues.append(("description", f"use a non-blank string of at most {DESCRIPTION_LIMIT} characters"))
-    for rel in LINK.findall(text):
-        if not (directory / rel.split("#")[0]).exists():
+    for rel in relative_links(text):
+        try:
+            root = directory.resolve()
+            target = (root / unquote(rel.split("#", 1)[0])).resolve()
+            if not target.is_relative_to(root):
+                issues.append(("LINT-004", f"relative link escapes the skill directory: {rel}"))
+                continue
+            exists = target.exists()
+        except (OSError, RuntimeError, ValueError):
+            issues.append(("LINT-004", f"relative link could not be resolved: {rel}"))
+            continue
+        if not exists:
             issues.append(("LINT-004", f"relative link not found: {rel}"))
     return (None if issues else Skill(name, description)), issues
 

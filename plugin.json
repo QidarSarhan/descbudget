@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "descbudget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lint SKILL.md frontmatter, estimate the listing budgets of Claude Code and Codex, and flag overlapping skill descriptions. Use when editing Agent Skills or reviewing a local skills directory. افحص ترويسات ملفات المهارات وقدّر مساحة سردها في السياق وراجع الأوصاف المتشابهة.",
   "license": "Apache-2.0",
   "keywords": [

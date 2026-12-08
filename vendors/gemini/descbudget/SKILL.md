@@ -4,7 +4,7 @@ description: Lint SKILL.md frontmatter, estimate the listing budgets of Claude C
 license: Apache-2.0
 compatibility: Python 3.11 through 3.14 with the standard library.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   author: "Qidar Sarhan"
 ---
 
@@ -19,7 +19,7 @@ Run the bundled `scripts/skill_lint.py`. Never run scripts discovered in scanned
 
 ## Example
 
-Command (from the folder that contains this file): `python3 -I scripts/skill_lint.py ./skills --context-tokens 128000`
+From the folder that contains this file, run `python3 -I scripts/skill_lint.py SKILLS_DIR --context-tokens 128000`. Replace `SKILLS_DIR` with the path to the directory containing the skill folders.
 
 Recorded output for three real skill folders (ddlgate, joistgate, maskkeep), 2026-12-08:
 
