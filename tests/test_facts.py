@@ -25,7 +25,7 @@ class Facts(unittest.TestCase):
             self.assertEqual(rule["evidence"], product["evidence"][agent]["status"])
             self.assertEqual(rule["sources"], product["evidence"][agent]["sources"])
         self.assertEqual({claim["status"] for claim in product["evidence"].values()},
-                         {"PARTIAL", "UNVERIFIED"})
+                         {"PARTIAL", "Estimate based on the local allocation model", "Modeled from bundled precedence rules; compare in the target client", "Estimate based on token-set similarity"})
         for claim in product["evidence"].values():
             path, _, method = claim["test"].split("::")
             self.assertIn(f"def {method}(", (ROOT / path).read_text(encoding="utf-8"))
@@ -35,7 +35,7 @@ class Facts(unittest.TestCase):
         product = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
         evidence = product["evidence"]["collisions"]
         rules = json.loads(lint.COLLISION_RULES_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(evidence["status"], "UNVERIFIED")
+        self.assertEqual(evidence["status"], "Modeled from bundled precedence rules; compare in the target client")
         self.assertEqual(evidence["agents"], {
             agent: lint.COLLISION_EVIDENCE[rule["evidence"]]
             for agent, rule in rules.items() if not agent.startswith("_")
@@ -43,4 +43,8 @@ class Facts(unittest.TestCase):
         for path in ("README.md", "README.ar.md"):
             readme = (ROOT / path).read_text(encoding="utf-8")
             for agent, label in evidence["agents"].items():
-                self.assertIn(f"| `{agent}` | `{label}` |", readme)
+                if label == "unknown":
+                    wording = "No precedence rule recorded" if path == "README.md" else "لا توجد قاعدة موثّقة في المستودع"
+                else:
+                    wording = f"`{label}`"
+                self.assertIn(f"| `{agent}` | {wording} |", readme)

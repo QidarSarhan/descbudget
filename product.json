@@ -82,14 +82,14 @@
       "test": "tests/test_requirements.py::Requirements::test_budget_profiles_and_overrides"
     },
     "allocation": {
-      "status": "UNVERIFIED",
+      "status": "Estimate based on the local allocation model",
       "sources": [
         "skills/descbudget/references/cli.md"
       ],
       "test": "tests/test_requirements.py::Requirements::test_simulation"
     },
     "collisions": {
-      "status": "UNVERIFIED",
+      "status": "Modeled from bundled precedence rules; compare in the target client",
       "sources": [
         "skills/descbudget/scripts/collision_rules.json"
       ],
@@ -106,7 +106,7 @@
       }
     },
     "overlap": {
-      "status": "UNVERIFIED",
+      "status": "Estimate based on token-set similarity",
       "sources": [
         "skills/descbudget/references/cli.md"
       ],

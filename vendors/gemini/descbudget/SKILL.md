@@ -25,7 +25,7 @@ Recorded output for three real skill folders (ddlgate, joistgate, maskkeep), 202
 
 ```text
 0 lint finding(s)
-Listing estimates [allocation: UNVERIFIED]
+Listing estimates based on bundled budget rules
 claude-code [PARTIAL] (context estimate)
   1758/5120 chars listed (1758 before limits, description cap 1536)
   3 included, 0 truncated, 0 dropped

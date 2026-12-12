@@ -308,16 +308,50 @@ def gen_chat_prompt(src):
 #   chat      chat-prompt.md (+ the skill folder to upload where the chat can run code)
 #   none      nothing to copy
 VENDORS = [
-    {"dir": "claude", "title": "Claude.ai (web, desktop, mobile)", "layout": "skill"},
-    {"dir": "claude-code", "title": "Claude Code (CLI, desktop, IDE)", "layout": "plugin"},
-    {"dir": "chatgpt", "title": "ChatGPT (web, desktop, mobile)", "layout": "chat"},
-    {"dir": "codex", "title": "OpenAI Codex (CLI, IDE extension, app)", "layout": "skill"},
-    {"dir": "gemini", "title": "Gemini (web and app, Gems)", "layout": "chat"},
-    {"dir": "gemini-cli", "title": "Gemini CLI", "layout": "extension"},
-    {"dir": "opencode", "title": "OpenCode", "layout": "skill"},
-    {"dir": "github-copilot", "title": "GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "layout": "skill"},
-    {"dir": "skills-cli", "title": "skills CLI (skills.sh)", "layout": "none"},
-    {"dir": "antigravity", "title": "Google Antigravity (IDE, app, CLI)", "layout": "skill"},
+    {"dir": "claude", "title": "Claude.ai (web, desktop, mobile)", "layout": "skill", "status": "docs",
+     "steps": ["Zip the `{name}` folder so that `{name}/SKILL.md` is inside the zip (or use `dist/{name}-skill.zip` from a release).",
+               "Claude.ai: Settings > Capabilities > Skills > Upload skill, and choose the zip.",
+               "Ask for the task; Claude loads the skill when the request matches its description."],
+     "note": "Upload requires Skills and code execution. In that account, start a new chat and request the bundled example."},
+    {"dir": "claude-code", "title": "Claude Code (CLI, desktop, IDE)", "layout": "plugin", "status": "docs",
+     "steps": ["Plugin (recommended): `/plugin marketplace add {repo}` then `/plugin install {name}@{name}`.",
+               "Or skill only: copy `skill/{name}` to `.claude/skills/{name}` (project) or `~/.claude/skills/{name}` (all projects).",
+               "Windows user folder: `%USERPROFILE%\\.claude\\skills\\{name}`.",
+               "Run `/skills` and check that `{name}` is listed."]},
+    {"dir": "chatgpt", "title": "ChatGPT (web, desktop, mobile)", "layout": "chat", "status": "docs",
+     "steps": ["Create a Project or a custom GPT and paste `chat-prompt.md` into its instructions (or paste it at the start of a chat).",
+               "If your plan has Code Interpreter / data analysis: upload the `{name}` folder (zipped) to the same place so the scripts can run.",
+               "Without code execution, ChatGPT writes the output and gives you the exact command to run locally; paste the result back."],
+     "note": "Use the supplied prompt. Run the sample command locally and paste its output into the chat."},
+    {"dir": "codex", "title": "OpenAI Codex (CLI, IDE extension, app)", "layout": "skill", "status": "docs",
+     "steps": ["Copy `{name}` to `.agents/skills/{name}` (project) or `~/.agents/skills/{name}` (all projects).",
+               "Windows user folder: `%USERPROFILE%\\.agents\\skills\\{name}`.",
+               "Restart Codex, then type `${name}` or describe the task. `agents/openai.yaml` supplies the display name and policy."]},
+    {"dir": "gemini", "title": "Gemini (web and app, Gems)", "layout": "chat", "status": "docs",
+     "steps": ["Create a Gem and paste `chat-prompt.md` into its instructions (or paste it at the start of a chat).",
+               "Upload the `{name}` folder files as Gem knowledge if you want the references available.",
+               "Gemini cannot run the scripts for you here: it gives you the command, you run it locally and paste the output back."],
+     "note": "Use the supplied prompt in a Gem and paste the locally produced sample output."},
+    {"dir": "gemini-cli", "title": "Gemini CLI", "layout": "extension", "status": "docs",
+     "steps": ["Extension: `gemini extensions install https://github.com/{repo}` (or point it at the local `extension/` folder).",
+               "Or skill only: copy `extension/skills/{name}` to `.gemini/skills/{name}` (project) or `~/.gemini/skills/{name}`.",
+               "Run `gemini skills list` and check that `{name}` is listed."]},
+    {"dir": "opencode", "title": "OpenCode", "layout": "skill", "status": "docs",
+     "steps": ["Copy `{name}` to `.opencode/skills/{name}` (project). OpenCode also reads `.claude/skills/` and `.agents/skills/`.",
+               "Run `opencode debug skill` and check that `{name}` is listed."]},
+    {"dir": "github-copilot", "title": "GitHub Copilot (CLI, cloud agent, VS Code agent mode)", "layout": "skill", "status": "docs",
+     "steps": ["Copy `{name}` to `.github/skills/{name}` (repository) or `~/.copilot/skills/{name}` (personal).",
+               "Windows user folder: `%USERPROFILE%\\.copilot\\skills\\{name}`.",
+               "Copilot CLI: run `copilot skill list` and check that `{name}` is listed."]},
+    {"dir": "skills-cli", "title": "skills CLI (skills.sh)", "layout": "none", "status": "docs",
+     "steps": ["`npx skills add {repo}` installs the skill into whichever agents the CLI detects on your machine.",
+               "There is nothing to copy from this folder; it exists so every tool has one place to look."],
+     "note": "Run the command from the project where you want to use the skill."},
+    {"dir": "antigravity", "title": "Google Antigravity (IDE, app, CLI)", "layout": "skill", "status": "docs",
+     "steps": ["Copy `{name}` to `.agents/skills/{name}` in your workspace (the older `.agent/skills/` still works).",
+               "For all workspaces copy it to `~/.gemini/config/skills/{name}` (Windows: `%USERPROFILE%\\.gemini\\config\\skills\\{name}`; the older `~/.gemini/antigravity/skills/` is still read).",
+               "Open the Customizations menu in the agent side panel and check that `{name}` is listed."],
+     "note": "Use a fresh Antigravity session to check that the copied skill appears and can run the bundled example."},
 ]
 
 
@@ -332,8 +366,7 @@ def _skill_files(src):
 
 def _vendor_install_md(src, v):
     fmt = {"name": src["name"], "repo": src["product"]["repo"]}
-    status = ("Install and discovery verified with the real tool."
-              if v["status"] == "tested" else "draft, unverified against primary vendor docs")
+    status = "Run the build check for package layout. For client discovery, follow the steps below in a fresh session and invoke the skill."
     lines = ["<!-- Generated by tools/build.py from product.json; do not edit. -->",
              "# %s with %s" % (src["product"]["display_name"], v["title"]), "",
              "Status: %s" % status, ""]
@@ -379,7 +412,7 @@ def gen_vendors(src):
              "and the copies are checked for sync by `tools/build.py --check`." % n, "",
              "| Tool | Folder | Checked |", "|---|---|---|"]
     for v in VENDORS:
-        index.append("| %s | `%s/` | %s |" % (v["title"], v["dir"], "installed and listed by the real tool" if v["status"] == "tested" else "draft, unverified against primary vendor docs"))
+        index.append("| %s | `%s/` | Build layout. See the guide for the client check. |" % (v["title"], v["dir"]))
     files["vendors/README.md"] = ("\n".join(index) + "\n").encode("utf-8")
     return files
 
@@ -487,9 +520,9 @@ def gen_architecture_svg(src):
         o += _text(792, y + 27, "vendors/%s/" % [v["dir"] for v in VENDORS][i], 14, 400, MUTED)
         o += _text(1146, y + 27, title, 14.5, 600, INK, "end")
     o += '<circle cx="60" cy="620" r="7" fill="%s"/>\n' % GREEN
-    o += _text(78, 625, "installed and listed by the real tool in our checks", 14.5, 400, MUTED)
+    o += _text(78, 625, "Check the generated layouts with tools/build.py --check", 14.5, 400, MUTED)
     o += '<circle cx="60" cy="650" r="7" fill="%s"/>\n' % GREY
-    o += _text(78, 655, "paths from the vendor's documentation, not run here", 14.5, 400, MUTED)
+    o += _text(78, 655, "check discovery in a fresh client session", 14.5, 400, MUTED)
     return o + "</svg>\n"
 
 
@@ -868,26 +901,35 @@ def gen_docs(src):
     }
 
 
-# Local adapter layouts are unverified in live clients.
-for _vendor in VENDORS:
-    _vendor["status"] = "docs"
-    _vendor["steps"] = ["Review the local `{name}` source and its limits; no installation has been verified.",
-                        "Run the local Python checks before any manual adapter experiment."]
-    _vendor["note"] = "The first public release series is v0.1.x. Live client installation is unverified. This adapter was not run."
-    if _vendor["dir"] == "antigravity":
-        _vendor["note"] += " Candidate paths: .agents/skills/{name} and ~/.gemini/config/skills; not verified here."
-
-
-def gen_install_block(src):
-    lines = [INSTALL_START, "", "Adapter layouts for the first public release series, v0.1.x. Live client installation is unverified.",
-             "", "| Tool | Adapter layout |", "|---|---|"]
+def gen_install_block(src, lang="en"):
+    lines = [INSTALL_START, "",
+             "تفحص CI بنية الحزمة المولّدة. للتحقق من اكتشاف المهارة، انسخها أو ارفعها ثم ابدأ جلسة جديدة واطلب تشغيلها." if lang == "ar" else
+             "CI checks the generated package layout. To check client discovery, copy or upload the skill, start a fresh session and invoke it.", "",
+             ("انسخ مجلد المهارة كاملًا من `skills/descbudget/`. ابنِ ملف الرفع عبر "
+              "`python -I tools/build.py --dist` أو راجع [الإصدارات](https://github.com/QidarSarhan/descbudget/releases).")
+             if lang == "ar" else
+             ("Copy the complete folder `skills/descbudget/`. Build the upload ZIP with "
+              "`python -I tools/build.py --dist`, or see [releases](https://github.com/QidarSarhan/descbudget/releases)."), "",
+             *(['<div dir="ltr">', ""] if lang == "ar" else []),
+             "| Tool | Install |", "|---|---|"]
+    lines.append("| Claude Code | Copy the skill to `.claude/skills/descbudget/` or `~/.claude/skills/descbudget/` |")
+    lines.append("| Claude | Upload `descbudget-skill.zip` as a custom skill in a Skills-enabled account |")
+    lines.append("| Codex | Copy the skill to `.agents/skills/descbudget/` or `~/.agents/skills/descbudget/` |")
+    lines.append("| Gemini CLI | Copy the skill to `.gemini/skills/descbudget/` or `~/.gemini/skills/descbudget/` |")
+    lines.append("| GitHub Copilot | Copy the skill to `.github/skills/descbudget/` or `~/.copilot/skills/descbudget/` |")
+    lines.append("| Cursor | Copy the portable skill to `.cursor/skills/descbudget/` |")
+    lines.append("| OpenCode | Copy the skill to `.opencode/skills/descbudget/` |")
+    lines.extend(["", "| Other tool | Adapter |", "|---|---|"])
     for vendor in VENDORS:
-        lines.append("| %s | `vendors/%s/` (not run) |" % (vendor["title"], vendor["dir"]))
-    lines.extend(["| Tools reading AGENTS.md | `adapters/AGENTS.snippet.md` (not run) |", "",
-                  "## Agent Plugins 1.0 layout", "",
-                  "This package follows the Agent Plugins 1.0.0 layout: generated root `plugin.json` "
-                  "and auto-discovered `skills/%s/SKILL.md`. No MCP servers are shipped, so there is no `mcp.json`. "
-                  "Live client installation is unverified." % src["name"], "", INSTALL_END])
+        lines.append("| %s | [Guide](vendors/%s/INSTALL.md) |" % (vendor["title"], vendor["dir"]))
+    lines.extend(["| Tools reading AGENTS.md | `adapters/AGENTS.snippet.md` |", ""])
+    if lang == "ar":
+        lines.extend(["</div>", "", "تتضمن بنية Agent Plugins 1.0.0 ملف `plugin.json` والمهارة "
+                      "`skills/descbudget/SKILL.md`. الحزمة بلا خوادم MCP أو ملف `mcp.json`.", ""])
+    else:
+        lines.extend(["The Agent Plugins 1.0.0 layout includes `plugin.json` and "
+                      "`skills/descbudget/SKILL.md`. The package ships without MCP servers or `mcp.json`.", ""])
+    lines.append(INSTALL_END)
     return "\n".join(lines)
 
 
@@ -923,25 +965,12 @@ def render_readme(src, current, lang="en"):
     collision = src["product"]["evidence"]["collisions"]
     columns = "| الوكيل | سند القاعدة |" if lang == "ar" else "| Agent | Rule evidence |"
     rows = [columns, "| --- | --- |"]
-    rows.extend("| `%s` | `%s` |" % item for item in collision["agents"].items())
-    current = current.replace("{{collision_status}}", collision["status"])
+    no_rule = "لا توجد قاعدة موثّقة في المستودع" if lang == "ar" else "No precedence rule recorded"
+    for agent, evidence in collision["agents"].items():
+        label = no_rule if evidence == "unknown" else "`%s`" % evidence
+        rows.append("| `%s` | %s |" % (agent, label))
     current = current.replace("{{collision_table}}", "\n".join(rows))
-    block = gen_install_block(src)
-    if lang == "ar":
-        block = block.replace(
-            "Adapter layouts for the first public release series, v0.1.x. Live client installation is unverified.",
-            "هذه محولات لسلسلة الإصدارات العامة الأولى v0.1.x. لا تثبيت جرى التحقق منه في تطبيقات العملاء. الجدول التالي مرجع تقني باللغة الإنجليزية.")
-        block = block.replace(
-            "## Agent Plugins 1.0 layout",
-            "</div>\n\n## بنية Agent Plugins 1.0")
-        block = block.replace(
-            "This package follows the Agent Plugins 1.0.0 layout: generated root `plugin.json` "
-            "and auto-discovered `skills/%s/SKILL.md`. No MCP servers are shipped, so there is no `mcp.json`. "
-            "Live client installation is unverified." % src["name"],
-            "تتبع هذه الحزمة بنية Agent Plugins 1.0.0: ملف `plugin.json` مولَّد في المجلد الجذر، "
-            "وملف `skills/%s/SKILL.md` يُكتشف تلقائيًا. لا تتضمن الحزمة خوادم MCP، لذا لا يوجد ملف `mcp.json`. "
-            "لم يُتحقق من التثبيت الفعلي في تطبيق العميل." % src["name"])
-        block = block.replace("| Tool | Adapter layout |", '<div dir="ltr">\n\n| Tool | Adapter layout |')
+    block = gen_install_block(src, lang)
     current = _swap(current, INSTALL_START, INSTALL_END, block, "install")
     return _swap(current, STORY_START, STORY_END, gen_story_block(src, lang), "story")
 

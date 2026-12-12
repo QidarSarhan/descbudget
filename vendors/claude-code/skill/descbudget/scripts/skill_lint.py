@@ -388,7 +388,7 @@ def report(args, rules):
             basis = "context estimate"
         if budget is None:
             budget = rule["unknown_context_chars"]
-            basis = "unknown-context fallback" if budget is not None else "context required"
+            basis = "profile fallback without a supplied context size" if budget is not None else "context required"
         cap = rule["entry_cap_chars"]
         cap_overridden = agent == "claude-code" and args.claude_entry_cap_chars is not None
         if cap_overridden:
@@ -400,8 +400,8 @@ def report(args, rules):
         }
     return {"issues": issues, "agents": agents, "overlaps": overlaps(skills, args.overlap_threshold),
             "context_tokens": args.context_tokens or None, "chars_per_token": args.chars_per_token,
-            "overlap_threshold": float(args.overlap_threshold), "allocation_evidence": "UNVERIFIED",
-            "overlap_evidence": "UNVERIFIED", "description_limit_evidence": "PARTIAL"}
+            "overlap_threshold": float(args.overlap_threshold), "allocation_evidence": "Estimate based on the local allocation model",
+            "overlap_evidence": "Estimate based on token-set similarity", "description_limit_evidence": "PARTIAL"}
 
 
 def configure_output_streams():
@@ -415,7 +415,7 @@ def print_report(result):
     for issue in result["issues"]:
         print("{skill}: {rule}: {message}".format(**issue))
     print(f'{len(result["issues"])} lint finding(s)')
-    print("Listing estimates [allocation: UNVERIFIED]")
+    print("Listing estimates based on bundled budget rules")
     for agent, estimate in result["agents"].items():
         print(f'{agent} [{estimate["rule"]["evidence"]}] ({estimate["budget_basis"]})')
         simulation = estimate["simulation"]
@@ -428,7 +428,7 @@ def print_report(result):
         for row in simulation["skills"]:
             print("  {name}: {status} ({listed_chars}/{full_chars} chars)".format(**row))
     for pair in result["overlaps"]:
-        print(f'Overlap advice [UNVERIFIED]: {" / ".join(pair["skills"])} ({pair["score"]:.3f}) '
+        print(f'Overlap advice based on shared tokens: {" / ".join(pair["skills"])} ({pair["score"]:.3f}) '
               f'shared tokens: {", ".join(pair["shared_tokens"])}')
     if "collisions" in result:
         for finding in result["collisions"]:
@@ -441,7 +441,7 @@ def main(argv=None):
     configure_output_streams()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skills_dir", type=Path)
-    parser.add_argument("--context-tokens", type=nonnegative, default=0, help="0 means unknown")
+    parser.add_argument("--context-tokens", type=nonnegative, default=0, help="0 uses the profile without a supplied context size")
     parser.add_argument("--chars-per-token", type=nonnegative, default=4)
     parser.add_argument("--agent", choices=("claude-code", "codex"), action="append")
     parser.add_argument("--claude-code-budget-chars", type=nonnegative)

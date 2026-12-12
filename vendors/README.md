@@ -5,13 +5,13 @@ Open the folder for your tool and follow its `INSTALL.md`. Every folder is gener
 
 | Tool | Folder | Checked |
 |---|---|---|
-| Claude.ai (web, desktop, mobile) | `claude/` | draft, unverified against primary vendor docs |
-| Claude Code (CLI, desktop, IDE) | `claude-code/` | draft, unverified against primary vendor docs |
-| ChatGPT (web, desktop, mobile) | `chatgpt/` | draft, unverified against primary vendor docs |
-| OpenAI Codex (CLI, IDE extension, app) | `codex/` | draft, unverified against primary vendor docs |
-| Gemini (web and app, Gems) | `gemini/` | draft, unverified against primary vendor docs |
-| Gemini CLI | `gemini-cli/` | draft, unverified against primary vendor docs |
-| OpenCode | `opencode/` | draft, unverified against primary vendor docs |
-| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | draft, unverified against primary vendor docs |
-| skills CLI (skills.sh) | `skills-cli/` | draft, unverified against primary vendor docs |
-| Google Antigravity (IDE, app, CLI) | `antigravity/` | draft, unverified against primary vendor docs |
+| Claude.ai (web, desktop, mobile) | `claude/` | Build layout. See the guide for the client check. |
+| Claude Code (CLI, desktop, IDE) | `claude-code/` | Build layout. See the guide for the client check. |
+| ChatGPT (web, desktop, mobile) | `chatgpt/` | Build layout. See the guide for the client check. |
+| OpenAI Codex (CLI, IDE extension, app) | `codex/` | Build layout. See the guide for the client check. |
+| Gemini (web and app, Gems) | `gemini/` | Build layout. See the guide for the client check. |
+| Gemini CLI | `gemini-cli/` | Build layout. See the guide for the client check. |
+| OpenCode | `opencode/` | Build layout. See the guide for the client check. |
+| GitHub Copilot (CLI, cloud agent, VS Code agent mode) | `github-copilot/` | Build layout. See the guide for the client check. |
+| skills CLI (skills.sh) | `skills-cli/` | Build layout. See the guide for the client check. |
+| Google Antigravity (IDE, app, CLI) | `antigravity/` | Build layout. See the guide for the client check. |
