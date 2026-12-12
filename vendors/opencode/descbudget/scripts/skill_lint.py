@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 import json
+import os
 from pathlib import Path
 import re
 import stat
@@ -189,10 +190,30 @@ def skill_directories(root):
 
 def is_regular_skill_file(path):
     try:
+        if path.name not in os.listdir(path.parent):
+            return False
         info = path.lstat()
     except FileNotFoundError:
         return False
     return stat.S_ISREG(info.st_mode) and not is_link(info)
+
+
+def link_has_exact_case(root, path):
+    parts = path.parts
+    if parts[:len(root.parts)] == root.parts:
+        current = root
+        parts = parts[len(root.parts):]
+    else:
+        current = Path(path.anchor)
+        parts = parts[1:]
+    try:
+        for part in parts:
+            if part != ".." and part not in os.listdir(current):
+                return False
+            current /= part
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    return True
 
 
 def matches_folder(name, directory):
@@ -251,13 +272,12 @@ def lint_skill(directory):
     for rel in relative_links(text):
         try:
             root = directory.resolve()
-            target = (root / unquote(rel.split("#", 1)[0])).resolve()
-            try:
-                target.relative_to(root)  # Path.is_relative_to needs Python 3.9+
-            except ValueError:
+            link = root / unquote(rel.split("#", 1)[0])
+            target = link.resolve()
+            if target != root and root not in target.parents:
                 issues.append(("LINT-004", f"relative link escapes the skill directory: {rel}"))
                 continue
-            exists = target.exists()
+            exists = link_has_exact_case(root, link) and target.exists()
         except (OSError, RuntimeError, ValueError):
             issues.append(("LINT-004", f"relative link could not be resolved: {rel}"))
             continue

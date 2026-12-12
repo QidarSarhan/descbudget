@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -19,6 +20,18 @@ import build  # noqa: E402
 SRC = build.load_sources(REPO)
 NAME = SRC["name"]
 SKILL = SRC["skill_dir"]
+
+
+def _exists_with_exact_case(base, relative):
+    current = Path(base)
+    try:
+        for part in Path(relative).parts:
+            if part != ".." and part not in os.listdir(current):
+                return False
+            current /= part
+        return current.exists()
+    except OSError:
+        return False
 
 
 def _read(rel):
@@ -172,7 +185,7 @@ class SkillSelfContainedTest(unittest.TestCase):
         body = SRC["body"]
         refs = set(re.findall(r"`((?:scripts|references|assets|examples|agents)/[^`\s]+)`", body))
         self.assertTrue(refs, "SKILL.md should point to its bundled files")
-        missing = [r for r in sorted(refs) if not os.path.exists(os.path.join(SKILL, r.rstrip("/")))]
+        missing = [r for r in sorted(refs) if not _exists_with_exact_case(SKILL, r)]
         self.assertEqual(missing, [])
 
     def test_skill_never_tells_the_agent_to_run_repo_only_files(self):

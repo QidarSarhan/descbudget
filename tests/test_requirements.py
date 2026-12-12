@@ -74,6 +74,18 @@ class Requirements(unittest.TestCase):
         (directory / "references" / "guide.md").write_text("guide", encoding="utf-8")
         self.assertEqual(lint.lint_skill(directory)[1], [])
 
+    def test_wrong_case_link_is_flagged(self):
+        directory = self.add(
+            "example", "name: example\ndescription: test",
+            "---\n[file](references/Guide.md) [directory](References/guide.md)\n",
+        )
+        (directory / "references").mkdir()
+        (directory / "references" / "guide.md").write_text("guide", encoding="utf-8")
+        self.assertEqual(lint.lint_skill(directory), (None, [
+            ("LINT-004", "relative link not found: references/Guide.md"),
+            ("LINT-004", "relative link not found: References/guide.md"),
+        ]))
+
     def test_yaml_plain_scalar_regressions(self):
         for value in ("before deploy: indexes", "before deploy:\tindexes", "before deploy:", "use #tag"):
             with self.subTest(value=value):
@@ -122,6 +134,15 @@ class Requirements(unittest.TestCase):
         self.assertEqual(lint.lint_skill(directory)[1][0][0], "file")
         (directory / "SKILL.md").write_bytes(b"\xff")
         self.assertEqual(lint.lint_skill(directory)[1][0][0], "frontmatter")
+
+    def test_wrong_case_skill_filename_is_rejected(self):
+        directory = self.root / "example"
+        directory.mkdir()
+        (directory / "skill.md").write_text(
+            "---\nname: example\ndescription: test\n---\n", encoding="utf-8",
+        )
+        self.assertEqual(lint.lint_skill(directory),
+                         (None, [("file", "expected a regular SKILL.md file")]))
 
     def test_simulation(self):
         skills = [lint.Skill("a", "1234"), lint.Skill("b", "1234"), lint.Skill("c", "12")]

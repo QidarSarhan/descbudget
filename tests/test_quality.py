@@ -7,6 +7,7 @@ no secrets or personal paths, Python 3.11 syntax, claims in the docs that match 
 import ast
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import unittest
@@ -20,6 +21,18 @@ import build  # noqa: E402
 SRC = build.load_sources(REPO)
 SKILL = SRC["skill_dir"]
 SKIP = {"__pycache__", ".git", "dist", ".pytest_cache"}
+
+
+def _exists_with_exact_case(base, relative):
+    current = Path(base)
+    try:
+        for part in Path(relative).parts:
+            if part != ".." and part not in os.listdir(current):
+                return False
+            current /= part
+        return current.exists()
+    except OSError:
+        return False
 
 FORBIDDEN_IMPORTS = {"socket", "ssl", "urllib", "http", "ftplib", "smtplib", "telnetlib", "xmlrpc",
                      "requests", "httpx", "aiohttp", "subprocess", "ctypes", "pickle", "marshal",
@@ -244,7 +257,10 @@ class RepositoryHygiene(unittest.TestCase):
         for readme in ("README.md", "README.ar.md"):
             text = _read(os.path.join(REPO, readme))
             for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", text):
-                self.assertTrue(os.path.exists(os.path.join(REPO, target.split("#")[0])), "%s -> %s" % (readme, target))
+                self.assertTrue(
+                    _exists_with_exact_case(REPO, target.split("#")[0]),
+                    "%s -> %s" % (readme, target),
+                )
 
 
 class ClaimsMatchTheCode(unittest.TestCase):
