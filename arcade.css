@@ -1,0 +1,25 @@
+.db-arcade{color-scheme:dark;--ink:#f4efe3;--line:#777188;--yellow:#ffd400;--panel:#252336}
+.db-arcade{background:#14131a;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+.db-arcade:lang(ar){font-family:Tahoma,Arial,sans-serif}
+.db-arcade{max-inline-size:52rem;margin-inline:auto;padding:clamp(1rem,4vw,3rem)}
+.db-arcade nav, .db-arcade .hud, .db-arcade .controls{display:flex;gap:.75rem 1.5rem;flex-wrap:wrap;align-items:center}
+.db-arcade a{color:#ced2ff;display:inline-flex;align-items:center;min-block-size:44px}
+.db-arcade h1, .db-arcade .arcade-title{line-height:1.2;font-size:clamp(2rem,6vw,3.5rem);margin-block:.7em .25em}
+.db-arcade .hud{border-block:1px solid var(--line);padding-block:.65rem;margin-block:1.3rem}
+.db-arcade .hud bdi{color:var(--yellow);font-variant-numeric:tabular-nums}
+.db-arcade #arcade-clock{margin:0}
+.db-arcade .board{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid #818dff;padding:clamp(.8rem,3vw,1.5rem);margin-block:.7rem}
+.db-arcade .board h2{font-size:1.25rem;margin-block:0 .8rem}
+.db-arcade .board pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#14131a;padding:.65rem;font-size:.875rem}
+.db-arcade #arcade-choices{display:grid;gap:.5rem}
+.db-arcade #arcade-choices button{text-align:start}
+.db-arcade button{min-block-size:44px;cursor:pointer;font:inherit;font-weight:700;background:#201e31;color:var(--ink);border:1px solid var(--line);padding:.5rem .8rem}
+.db-arcade button:hover:not(:disabled){border-color:var(--yellow)}
+.db-arcade button:disabled{cursor:default;color:#d0cbd6}
+.db-arcade button[data-picked]{border:2px solid var(--yellow)}
+.db-arcade button:focus-visible, .db-arcade a:focus-visible, .db-arcade h2:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.db-arcade #arcade-start{background:var(--yellow);color:#14131a;border-color:var(--yellow)}
+.db-arcade .note{font-size:.9rem;color:#d1c9d9}
+.db-arcade [hidden]{display:none!important}
+.db-arcade, .db-arcade * {box-sizing:border-box}
+.play-dialog .db-arcade {max-inline-size:none;min-block-size:0;overflow:auto}
