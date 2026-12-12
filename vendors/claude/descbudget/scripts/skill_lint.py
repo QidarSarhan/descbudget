@@ -252,7 +252,9 @@ def lint_skill(directory):
         try:
             root = directory.resolve()
             target = (root / unquote(rel.split("#", 1)[0])).resolve()
-            if not target.is_relative_to(root):
+            try:
+                target.relative_to(root)  # Path.is_relative_to needs Python 3.9+
+            except ValueError:
                 issues.append(("LINT-004", f"relative link escapes the skill directory: {rel}"))
                 continue
             exists = target.exists()
