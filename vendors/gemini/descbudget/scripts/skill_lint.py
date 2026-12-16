@@ -16,6 +16,10 @@ KEY = re.compile(r"([a-zA-Z0-9_-]+):(?:[ \t]+(.*)|$)")
 TOKEN = re.compile(r"[^\W_]+")
 BLOCK = re.compile(r"([|>])([+-]?)(?:[ \t]+#.*)?")
 DESCRIPTION_LIMIT = 1024
+MAX_FILE_BYTES = 1024 * 1024
+MAX_SKILLS = 512
+MAX_FINDINGS = 4096
+MAX_MESSAGE_CHARS = 1024
 LINK = re.compile(
     r"\]\((?!https?://|#|mailto:)([^)\s]+)"
     r"(?:[ \t]+(?:\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'))?[ \t]*\)"
@@ -177,25 +181,52 @@ def is_link(info):
 
 
 def skill_directories(root):
-    for path in sorted(root.iterdir(), key=lambda path: path.name):
-        if path.name.startswith("."):
-            continue
-        try:
-            info = path.lstat()
-        except OSError:
-            continue
-        if stat.S_ISDIR(info.st_mode) and not is_link(info):
-            yield path
+    directories = []
+    with os.scandir(root) as entries:
+        for entry in entries:
+            if entry.name.startswith("."):
+                continue
+            path = root / entry.name
+            try:
+                info = path.lstat()
+            except OSError:
+                continue
+            if stat.S_ISDIR(info.st_mode) and not is_link(info):
+                if len(directories) >= MAX_SKILLS:
+                    raise ValueError(f"{root}: skill directory limit exceeded ({MAX_SKILLS})")
+                directories.append(path)
+    yield from sorted(directories, key=lambda path: path.name)
 
 
-def is_regular_skill_file(path):
-    try:
-        if path.name not in os.listdir(path.parent):
-            return False
-        info = path.lstat()
-    except FileNotFoundError:
-        return False
-    return stat.S_ISREG(info.st_mode) and not is_link(info)
+def has_entry(directory, name):
+    with os.scandir(directory) as entries:
+        return any(entry.name == name for entry in entries)
+
+
+def read_input(path):
+    """Check the opened file before reading and reject detectable concurrent changes."""
+    if is_link(path.parent.lstat()):
+        raise OSError(f"linked input directory: {path.parent}")
+    before = path.lstat()
+    if is_link(before) or not stat.S_ISREG(before.st_mode):
+        raise OSError(f"expected a regular {path.name} file")
+
+    def opener(name, flags):
+        return os.open(name, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+
+    with open(path, "rb", opener=opener) as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(before, opened):
+            raise OSError(f"input changed before reading: {path}")
+        data = stream.read(MAX_FILE_BYTES + 1)
+        if len(data) > MAX_FILE_BYTES:
+            raise ValueError(f"{path}: exceeds {MAX_FILE_BYTES} byte limit")
+        after = path.lstat()
+        if (is_link(path.parent.lstat()) or is_link(after) or not os.path.samestat(opened, after)
+                or opened.st_size != len(data) or after.st_size != len(data)
+                or opened.st_mtime_ns != after.st_mtime_ns):
+            raise OSError(f"input changed while reading: {path}")
+    return data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
 
 
 def link_has_exact_case(root, path):
@@ -208,7 +239,7 @@ def link_has_exact_case(root, path):
         parts = parts[1:]
     try:
         for part in parts:
-            if part != ".." and part not in os.listdir(current):
+            if part != ".." and not has_entry(current, part):
                 return False
             current /= part
     except (FileNotFoundError, NotADirectoryError):
@@ -250,9 +281,9 @@ def relative_links(text):
 def lint_skill(directory):
     path = directory / "SKILL.md"
     try:
-        if not is_regular_skill_file(path):
+        if is_link(directory.lstat()) or not has_entry(directory, path.name):
             return None, [("file", "expected a regular SKILL.md file")]
-        text = path.read_text(encoding="utf-8-sig")
+        text = read_input(path)
         fields = parse_frontmatter(text)
     except FileNotFoundError:
         return None, [("file", "expected a regular SKILL.md file")]
@@ -269,20 +300,25 @@ def lint_skill(directory):
         issues.append(("folder", "name must match the enclosing folder"))
     if not isinstance(description, str) or not description.strip() or len(description) > DESCRIPTION_LIMIT:
         issues.append(("description", f"use a non-blank string of at most {DESCRIPTION_LIMIT} characters"))
+    def link_issue(reason, rel):
+        if len(issues) >= MAX_FINDINGS:
+            raise ValueError(f"{path}: lint finding limit exceeded ({MAX_FINDINGS})")
+        issues.append(("LINT-004", f"relative link {reason}: {rel}"))
+
     for rel in relative_links(text):
         try:
             root = directory.resolve()
             link = root / unquote(rel.split("#", 1)[0])
             target = link.resolve()
             if target != root and root not in target.parents:
-                issues.append(("LINT-004", f"relative link escapes the skill directory: {rel}"))
+                link_issue("escapes the skill directory", rel)
                 continue
             exists = link_has_exact_case(root, link) and target.exists()
         except (OSError, RuntimeError, ValueError):
-            issues.append(("LINT-004", f"relative link could not be resolved: {rel}"))
+            link_issue("could not be resolved", rel)
             continue
         if not exists:
-            issues.append(("LINT-004", f"relative link not found: {rel}"))
+            link_issue("not found", rel)
     return (None if issues else Skill(name, description)), issues
 
 
@@ -291,8 +327,11 @@ def overlaps(skills, threshold):
     token_sets = [(skill.name, set(TOKEN.findall(skill.description.casefold()))) for skill in skills]
     for (left, a), (right, b) in combinations(token_sets, 2):
         shared = a & b
-        if shared and Fraction(len(shared), len(a | b)) >= threshold:
-            findings.append({"skills": [left, right], "score": len(shared) / len(a | b),
+        union_size = len(a) + len(b) - len(shared)
+        if shared and Fraction(len(shared), union_size) >= threshold:
+            if len(findings) >= MAX_FINDINGS:
+                raise ValueError(f"overlap finding limit exceeded ({MAX_FINDINGS})")
+            findings.append({"skills": [left, right], "score": len(shared) / union_size,
                              "shared_tokens": sorted(shared)})
     return findings
 
@@ -347,7 +386,7 @@ def nonnegative(value):
     return result
 
 
-def collisions(project_root, user_root):
+def collisions(project_root, user_root, project_names=None):
     """Compare validated skill names across the project and user roots."""
     def names(root):
         result = set()
@@ -358,13 +397,18 @@ def collisions(project_root, user_root):
         return result
 
     try:
-        rules = json.loads(COLLISION_RULES_PATH.read_text(encoding="utf-8"))
+        rules = json.loads(read_input(COLLISION_RULES_PATH))
     except FileNotFoundError:
         raise ValueError(f"missing collision rules file: {COLLISION_RULES_PATH}") from None
+    if project_names is None:
+        project_names = names(project_root)
+    common = sorted(project_names & names(user_root))
+    if len(common) * sum(not agent.startswith("_") for agent in rules) > MAX_FINDINGS:
+        raise ValueError(f"collision finding limit exceeded ({MAX_FINDINGS})")
     return [
         {"skill": name, "agent": agent, "rule": "LINT-005", "collision": rule["collision"],
          "evidence": COLLISION_EVIDENCE[rule["evidence"]], "prototype_evidence": rule["evidence"]}
-        for name in sorted(names(project_root) & names(user_root))
+        for name in common
         for agent, rule in rules.items() if not agent.startswith("_")
     ]
 
@@ -373,8 +417,12 @@ def report(args, rules):
     skills, issues = [], []
     for directory in skill_directories(args.skills_dir):
         skill, findings = lint_skill(directory)
-        issues.extend({"skill": directory.name, "rule": rule, "message": message}
-                      for rule, message in findings)
+        if len(issues) + len(findings) > MAX_FINDINGS:
+            raise ValueError(f"lint finding limit exceeded ({MAX_FINDINGS})")
+        for rule, message in findings:
+            if len(message) > MAX_MESSAGE_CHARS:
+                message = message[:MAX_MESSAGE_CHARS - 3] + "..."
+            issues.append({"skill": directory.name, "rule": rule, "message": message})
         if skill:
             skills.append(skill)
 
@@ -398,10 +446,13 @@ def report(args, rules):
             "entry_cap_overridden": cap_overridden,
             "simulation": None if budget is None else simulate(skills, budget, cap),
         }
-    return {"issues": issues, "agents": agents, "overlaps": overlaps(skills, args.overlap_threshold),
+    result = {"issues": issues, "agents": agents, "overlaps": overlaps(skills, args.overlap_threshold),
             "context_tokens": args.context_tokens or None, "chars_per_token": args.chars_per_token,
             "overlap_threshold": float(args.overlap_threshold), "allocation_evidence": "Estimate based on the local allocation model",
             "overlap_evidence": "Estimate based on token-set similarity", "description_limit_evidence": "PARTIAL"}
+    if args.user_root is not None:
+        result["collisions"] = collisions(args.skills_dir, args.user_root, {s.name for s in skills})
+    return result
 
 
 def configure_output_streams():
@@ -455,10 +506,8 @@ def main(argv=None):
     if not args.chars_per_token:
         parser.error("--chars-per-token must be positive")
     try:
-        rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+        rules = json.loads(read_input(RULES_PATH))
         result = report(args, rules)
-        if args.user_root is not None:
-            result["collisions"] = collisions(args.skills_dir, args.user_root)
     except (OSError, ValueError) as exc:
         if args.json:
             print(json.dumps({"error": str(exc)}, indent=2))

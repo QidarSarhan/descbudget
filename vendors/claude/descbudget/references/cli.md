@@ -35,6 +35,8 @@ Each `LINT-005` finding reports the prototype outcome and its evidence. The stat
 
 `--overlap-threshold` accepts a number from 0 to 1 inclusive (default 0.6). The checker case-folds descriptions, extracts contiguous alphanumeric tokens and compares unique sets with Jaccard similarity, the size of the intersection divided by the size of the union. Pairs must share a token and meet the threshold. The scores estimate wording overlap from token sets. To check routing, try representative requests in the target agent with both skills installed.
 
-`--json` writes a deterministic report to stdout, with `issues`, `agents` and `overlaps`. A scan I/O error is returned as a JSON object with `error` when JSON is requested. Argument syntax errors follow argparse conventions and go to stderr.
+`--json` writes a deterministic report to stdout, with `issues`, `agents` and `overlaps`. A missing or unreadable project `SKILL.md` produces a file finding. An inaccessible root, a rules file error or an exceeded scan limit produces a JSON object with `error`. Argument syntax errors follow argparse conventions and go to stderr.
 
-Exit `0` means the scan had no exit-triggering findings. Exit `1` means the scan found lint issues or, with `--strict`, reported a collision, truncated a description, or dropped a skill from the simulated listing. Exit `2` means invalid arguments or an input/read error. Overlap advice is always advisory.
+Exit `0` means the scan had no exit-triggering findings. Exit `1` means the scan found lint issues or, with `--strict`, reported a collision, truncated a description, or dropped a skill from the simulated listing. Exit `2` covers invalid arguments, root or rules errors and scan limits. Overlap advice is always advisory.
+
+Each skill or rules file may contain up to 1 MiB (1,048,576 bytes). Each root may contain up to 512 visible, non-linked skill directories, including folders missing a skill file. The report allows up to 4,096 findings in each category (lint, overlap and collision). Exceeding a limit stops the scan without a partial report.

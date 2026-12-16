@@ -1,6 +1,6 @@
 # Launch kit (generated)
 
-Use after the repository is public. Replace `QidarSarhan/descbudget` with the real repository first. Every number below comes from `product.json`.
+These drafts use the public repository `QidarSarhan/descbudget`. Product figures come from `product.json`.
 
 ## One-line tagline
 

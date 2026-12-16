@@ -61,8 +61,10 @@ The Claude Code estimate applies the 1,536-character description cap to the scan
 | Exit | Meaning |
 | --- | --- |
 | `0` | Scan completed with no lint findings. Budget and overlap findings are advisory. |
-| `1` | Scan found frontmatter or skill-file issues, or with `--strict`, reported a collision, truncated a description, or dropped a skill from the simulated listing. |
-| `2` | Invalid command line or input could not be read. |
+| `1` | A project skill has a lint issue, including a missing or unreadable `SKILL.md`. With `--strict`, collisions, truncation and dropped skills also trigger this exit. |
+| `2` | Invalid arguments, an inaccessible scan root, a rules file error or a scan limit exceeded. |
+
+The scanner accepts up to 1 MiB per file, 512 skill directories per root and 4,096 findings per category. Exceeding a limit stops the scan without a partial report.
 
 ## Same-name collisions
 
