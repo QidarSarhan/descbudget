@@ -2,17 +2,14 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DescBudget · Offline Agent Skill linting and listing estimates</title>
 <meta name="description" content="Lint Agent Skill SKILL.md frontmatter offline and estimate the listing space used by skill descriptions.">
 
-
-
-
 <meta property="og:title" content="DescBudget · Offline Agent Skill linting and listing estimates">
 <meta property="og:description" content="Lint Agent Skill SKILL.md frontmatter offline and estimate the listing space used by skill descriptions.">
 <meta property="og:type" content="website">
-
 
 <meta property="og:image:alt" content="DescBudget · Offline Agent Skill linting and listing estimates">
 <meta property="og:image:width" content="1200">
@@ -32,421 +29,10 @@
     "programmingLanguage":  "Python"
 }
 </script>
-<style>
-:root {
-  color-scheme: light;
-  --background: #f4efe3; --panel: #fbf8ef; --border: #cfc6b0;
-  --muted: #55524a; --text: #14131a; --primary: #2230d8;
-  --accent: #ffd400; --on-primary: #ffffff; --verify: #0a7d4b;
-  --sans: "Segoe UI", system-ui, sans-serif;
-  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-  --technical: var(--mono);
-}
-:root[dir="rtl"] { --sans: Tahoma, "Segoe UI", sans-serif; --technical: var(--sans); }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.6 var(--sans); }
-::selection { background: var(--accent); color: var(--text); }
-[hidden] { display: none !important; }
-.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
-a { color: var(--primary); text-underline-offset: .22em; }
-:focus-visible, main:focus { outline: 2px solid var(--text); outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent); }
-.skip { position: absolute; inset-inline-start: 1rem; inset-block-start: 1rem; transform: translateY(-200%); z-index: 2; background: var(--panel); padding: .5rem 1rem; }
-.skip:focus { transform: none; }
-.masthead, footer { border-block-end: 1px solid var(--border); background: var(--panel); }
-nav, .links, .actions, .brand, .footer-inner, .gauge-key {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem;
-}
-nav, .footer-inner { justify-content: space-between; padding-block: .85rem; }
-nav a { display: inline-flex; align-items: center; min-block-size: 28px; }
-.brand { gap: .55rem; color: var(--text); font: 700 1rem var(--mono); text-decoration: none; }
-.links { font: .875rem/1.5 var(--technical); }
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); }
-h1, h2, p, figure, dl, dd { margin: 0; }
-h1 { font-size: clamp(2.1rem, 5.5vw, 4.8rem); line-height: 1.03; letter-spacing: -.048em; }
-h1 span { display: block; color: var(--primary); }
-[dir="rtl"] h1 { letter-spacing: normal; line-height: 1.25; font-size: clamp(2rem, 4.5vw, 3.9rem); }
-h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.2; }
-.lead { max-inline-size: 40ch; margin-block: 1rem 1.25rem; color: var(--muted); font-size: 1.125rem; }
-.kicker, .gauge-key, .ruler, thead { font: .84rem/1.5 var(--technical); }
-.kicker { margin-block-end: .9rem; color: var(--primary); }
-code, .digits { font-family: var(--mono); }
-.install-command { display: block; width: fit-content; max-width: 100%; margin-block: .75rem; padding: .55rem .8rem; border: 1px solid var(--border); border-inline-start-color: var(--primary); border-radius: 2px; background: var(--panel); overflow-wrap: anywhere; }
-.actions { margin-block-start: 1rem; }
-.button { display: inline-block; padding: .54rem .85rem; border: 1px solid var(--muted); border-radius: 2px; text-decoration: none; font-weight: 700; }
-.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-.button:hover { border-color: var(--primary); text-decoration: underline; }
-.meter { margin: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border); border-block-start-color: var(--primary); border-radius: 2px; background: var(--panel); }
-.dial { display: block; margin-block: .15rem .75rem; color: var(--text); font: 700 clamp(1.95rem, 5.5vw, 3.75rem)/1.1 var(--mono); }
-.gauge {
-  position: relative; height: 1.4rem; margin-block: .9rem .75rem;
-  border-block: 1px solid var(--muted); background: var(--border);
-}
-.gauge::before, .gauge::after, .overflow-fill, .cut { position: absolute; inset-block: 0; }
-.gauge::before { content: ""; inset-inline-start: 0; inline-size: var(--fit); background: var(--primary); }
-.overflow-fill { inset-inline-start: var(--fit); inline-size: var(--over); background: repeating-linear-gradient(135deg, var(--muted) 0 1px, var(--panel) 1px 5px); }
-.gauge::after { content: ""; inset-inline: 0; background: repeating-linear-gradient(to right, transparent 0 calc(100% / 12 - 2px), var(--background) calc(100% / 12 - 2px) calc(100% / 12)); }
-.cut { inset-inline-start: var(--cut); inset-block: -.35rem; z-index: 1; inline-size: 4px; border: 1px solid var(--text); background: var(--accent); transform: translateX(-2px); }
-[dir="rtl"] .cut { transform: translateX(2px); }
-[dir="rtl"] .gauge::after { transform: scaleX(-1); }
-.gauge-key { color: var(--muted); justify-content: space-between; }
-.meter figcaption { margin-block-start: 1rem; }
-.fits { color: var(--verify); }
-.ruler {
-  position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: .5rem 1rem;
-  padding: .9rem 1rem .45rem; border-block: 1px solid var(--border); color: var(--primary);
-}
-.ruler::before, .ruler::after { content: ""; position: absolute; pointer-events: none; inset-block-start: 0; }
-.ruler::before { inset-inline: 0; height: .5rem; background:
-  repeating-linear-gradient(to right, var(--muted) 0 1px, transparent 1px 2rem) top / 100% .5rem no-repeat, repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px .5rem); }
-.ruler::after { left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: scan 2s ease-out both; }
-.meter .gauge::before { animation: fill .75s ease-out both; }
-@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes fill { from { inline-size: calc(var(--fit) * .72); } to { inline-size: var(--fit); } }
-@media (prefers-reduced-motion: reduce) {
-  .ruler::after, .meter .gauge::before { animation: none; }
-  .ruler::after { display: none; }
-}
-.content > section { position: relative; border-block-start: 1px solid var(--border); padding: clamp(1.6rem, 5vw, 3.5rem) 0; }
-.section-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.25rem clamp(1.5rem, 5vw, 4rem); align-items: start; }
-.note { color: var(--muted); margin-block-start: .65rem; }
-.bench { background: var(--panel); border: 1px solid var(--border); border-radius: 2px; padding: clamp(.85rem, 2.5vw, 1.5rem); }
-.bench-controls { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
-.description-field { grid-column: 1 / -1; }
-label { display: block; font-weight: 600; margin-block-end: .28rem; }
-textarea, input { width: 100%; background: var(--background); color: var(--text); border: 1px solid var(--muted); border-radius: 2px; font: inherit; padding: .45rem .6rem; }
-textarea { display: block; resize: vertical; min-height: 6rem; }
-input { font-family: var(--mono); text-align: start; }
-.readout { border-block-start: 1px solid var(--border); padding-block-start: .7rem; margin-block-start: .8rem; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: .6rem .55rem; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
-thead { background: var(--panel); color: var(--primary); }
-th[scope="row"] { font-weight: 600; }
-tbody td { color: var(--muted); overflow-wrap: anywhere; }
-.manual-title { margin: 0 0 .6rem; font-size: 1rem; }
-.adapter-list { border-block-start: 1px solid var(--border); }
-.adapter-list > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: .5rem 1rem; padding: .4rem 0; border-block-end: 1px solid var(--border); }
-.adapter-list dd { color: var(--muted); overflow-wrap: anywhere; }
-footer { border-block-start: 1px solid var(--border); border-block-end: 0; font-size: .875rem; }
-@media (max-width: 45rem) {
-  .hero, .section-split { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 27rem) {
-  th, td { padding-inline: .28rem; }
-  .adapter-list > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-}
-
-</style>
-<style data-community-style>
-#community {
-      --c1: #38bdf8; /* Primary brand accent (Sky 400 - contrast ~11:1 on #0b0f17) */
-      --c2: #34d399; /* Secondary brand accent (Emerald 400 - contrast ~11.2:1 on #0b0f17) */
-      --bg: #0b0f17; /* Required dark background */
-      --surface: #121824; /* Elevated card surface */
-      --surface-hover: #192233; /* Surface hover background */
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc; /* Luminance 0.95 - contrast > 18:1 on #0b0f17 */
-      --text-secondary: #e2e8f0; /* Contrast > 14:1 on #0b0f17 */
-      --text-muted: #94a3b8; /* Contrast > 6.5:1 on #0b0f17 and > 5.5:1 on card */
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.3);
-      --warning-text: #fcd34d; /* Contrast > 13:1 on #0b0f17 and warning bg */
-      --focus-ring: #34d399;
-      --radius-lg: 1rem;
-      --radius-md: 0.625rem;
-      --radius-sm: 0.375rem;
-    }
-
-    /* ------------------------------------------------------------
-       Community Section (Logical CSS Properties for LTR & RTL)
-       ------------------------------------------------------------ */
-    #community {
-      inline-size: 100%;
-      max-inline-size: 1100px;
-      margin-inline: auto;
-      padding-block: 2rem;
-    }
-
-    .community-header {
-      text-align: center;
-      margin-block-end: 2.75rem;
-      max-inline-size: 680px;
-      margin-inline: auto;
-    }
-
-    .community-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-block-end: 0.875rem;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .community-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin-block-end: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .community-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Two cards side by side, stacked on narrow screens (< 768px) */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
-    }
-
-    .community-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-    }
-
-    .community-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-    }
-
-    .card-head {
-      margin-block-end: 1.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card-icon {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border-radius: var(--radius-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.contribute {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .card-icon.support {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--c2);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .card-icon svg {
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-    }
-
-    .card-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Links List */
-    .community-links {
-      list-style: none; padding: 0; margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    /* Interactive Link Target: 44px minimum touch target size */
-    .community-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-block-size: 44px;
-      min-inline-size: 44px;
-      padding-block: 0.625rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .community-link-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* Visible Focus Rings */
-    .community-link-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .link-inner-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .link-symbol {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      color: var(--c1);
-    }
-
-    .community-card:nth-child(2) .link-symbol {
-      color: var(--c2);
-    }
-
-    .link-text {
-      color: inherit;
-    }
-
-    .link-badge {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-inline-start: auto;
-      padding-inline: 0.5rem;
-      padding-block: 0.125rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .link-chevron {
-      inline-size: 1rem;
-      block-size: 1rem;
-      flex-shrink: 0;
-      opacity: 0.6;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .community-link-btn:hover .link-chevron {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    [dir="rtl"] .community-link-btn:hover .link-chevron {
-      transform: translate(-2px, -2px) scaleX(-1);
-    }
-
-    [dir="rtl"] .link-chevron {
-      transform: scaleX(-1);
-    }
-
-    /* Crypto Security Warning Box */
-    .crypto-notice {
-      margin-block-start: 1.25rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      color: var(--warning-text);
-      font-size: 0.8125rem;
-      line-height: 1.45;
-    }
-
-    .crypto-notice svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      flex-shrink: 0;
-      margin-block-start: 0.125rem;
-    }
-
-    .crypto-notice strong {
-      font-weight: 700;
-    }
-
-    /* ------------------------------------------------------------
-       Hideable Links via data-empty Attribute
-       Documentation: Adding 'data-empty' or 'data-empty="true"'
-       to an <a> element or its containing <li> hides the link
-       when its placeholder value is unconfigured or empty.
-       ------------------------------------------------------------ */
-    [data-empty],
-    [data-empty="true"],
-    li:has(> [data-empty]),
-    li:has(> [data-empty="true"]) {
-      display: none !important;
-    }
-
-    /* ------------------------------------------------------------
-       Accessibility: prefers-reduced-motion
-       ------------------------------------------------------------ */
-    @media (prefers-reduced-motion: reduce) {
-      }
-</style>
-
-
-<style data-play-style>
-
-#play [data-play-open]{min-block-size:44px}
-.play-dialog:not([open]){display:none}
-.play-note{margin-block:.5rem 0;color:var(--muted,var(--mute,currentColor))}
-.play-dialog{box-sizing:border-box;inline-size:min(96vw,1100px);block-size:86vh;margin:auto;padding:0;border:1px solid var(--border,var(--line,var(--rule,currentColor)));border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:var(--paper,var(--panel,Canvas));color:inherit;overflow:auto}
-.play-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.play-dialog::backdrop{background:rgb(0 0 0 / 65%)}
-.play-dialog-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;padding:.5rem .75rem}
-.play-dialog-bar a{font-size:.875rem}
-.play-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.75rem}
-.play-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-end:auto}
-.play-tabs button{min-block-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
-.play-tabs button[aria-pressed=true]{background:var(--play-accent,currentColor);color:var(--play-on,Canvas);border-color:transparent}
-.play-close{min-block-size:44px;min-inline-size:44px;padding-inline:.85rem;border:1px solid currentColor;border-radius:var(--control,var(--control-radius,var(--radius,6px)));background:transparent;color:inherit;font:inherit;cursor:pointer}
-#play [data-play-open]:focus-visible,.play-dialog :focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.7)}
-[hidden]{display:none!important}
-</style>
-
-
-
-<link rel="stylesheet" href="descbudget-v5.css"><style>[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:4px}#aha :is(button,select),summary{min-height:44px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style><style>.db-foot{width:min(100% - 2rem,72rem);margin-inline:auto;border-block-start:1px solid var(--border);padding-block:1rem 2rem}.db-foot p{margin:.25rem 0}.db-foot nav a{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:.75rem}</style><link rel="stylesheet" href="./arcade.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="descbudget-v5.css">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="proof.css">
 <link rel="canonical" href="https://qidarsarhan.github.io/descbudget/">
 <meta property="og:url" content="https://qidarsarhan.github.io/descbudget/">
 <link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/descbudget/">
@@ -460,40 +46,46 @@ footer { border-block-start: 1px solid var(--border); border-block-end: 0; font-
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top"><img src="logo.svg" width="38" height="30" alt=""><bdi>DescBudget</bdi></a>
-    <div class="links"><a href="#bench">Budget bench</a><a href="#agents">Client coverage</a><a href="#install">Install</a><a href="ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></div>
+    <a class="brand" href="#top"><img src="logo.svg" width="36" height="36" alt=""><bdi>DescBudget</bdi></a>
+    <div class="links"><a href="#bench">Budget bench</a><a href="#agents">Client coverage</a><a href="#install">Install</a><a href="ar/index.html" hreflang="ar" lang="ar" dir="rtl"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.7" ry="9"/><path d="M3 12h18"/></svg>العربية</a></div>
   </nav>
 </header>
 <main id="main" class="wrap" tabindex="-1">
   <header class="hero">
     <div>
       <p class="kicker">Version <bdi dir="ltr">0.1.1</bdi></p>
-      <h1>Check skill descriptions.<span>See what fits.</span></h1>
+      <h1>Check skill descriptions.<span>See what fits.<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q124 -3 335 6 L338 12 Q186 7 4 18Z" fill="currentColor"/></svg></span></h1>
       <p class="lead">Lint Agent Skill frontmatter offline and estimate how much listing space descriptions take.</p>
-      <div class="actions"><a class="button primary" href="#aha">Try the listing lab</a><a class="button" href="#strategy">How it works</a></div>
+      <div class="actions"><a class="button primary" href="#aha">Try the listing lab<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="#strategy">How it works</a></div>
     </div>
     <figure class="meter db-meter" id="db-meter">
-    <p class="kicker">Synthetic listing</p>
-    <svg viewBox="0 0 420 174" class="db-scene" aria-hidden="true">
-      <path class="db-rules" d="M20 38H400 M20 82H400 M20 126H400 M20 160H400"/>
-      <g class="db-feed" fill="var(--db-blue)"><rect x="25" y="51" width="70" height="15"/><rect x="104" y="51" width="87" height="15"/><rect x="200" y="51" width="67" height="15"/></g>
-      <g class="db-feed db-feed-late" fill="var(--db-blue)"><rect x="25" y="95" width="44" height="15"/><rect x="78" y="95" width="95" height="15"/><rect x="182" y="95" width="85" height="15"/></g>
-      <g class="db-overflow" fill="var(--db-blue)"><rect x="288" y="51" width="75" height="15"/><rect x="288" y="95" width="45" height="15"/><rect x="342" y="95" width="50" height="15"/></g>
-      <path class="db-cut" d="M277 22V159" stroke-width="3"/><path class="db-cut-tip" d="M268 21h18l-9 13z"/>
-      <path class="db-rules" d="M25 135v9m21-9v5m21-5v5m21-5v9m21-9v5m21-5v5m21-5v9m21-9v5m21-5v5m21-5v9m21-9v5m21-5v5m21-5v9m21-9v5m21-5v5m21-5v9m21-9v5m21-5v5"/>
-    </svg>
-    <div class="gauge-key" aria-hidden="true"><span>Listed</span><span>│ Cutoff</span><span>▧ Outside the budget</span></div>
-    <figcaption><bdi dir="ltr"><strong data-db-counter aria-hidden="true">64</strong><span class="db-visually-hidden">64</span> / 96</bdi> characters listed. UNPROVEN estimate.</figcaption>
+      <div class="proof-head"><p class="kicker"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h10M3 19h1m4 0h13"/></svg>Synthetic listing</p>
+        <button type="button" hidden aria-label="Replay character count" title="Replay character count" data-replay="Replay character count" data-finish="Show final count"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" /></svg></button></div>
+      <div class="proof-body">
+      <div class="proof" dir="ltr" lang="en" aria-hidden="true">
+        <div class="proof-row"><i>-</i><i>·</i><i>m</i><i>o</i><i>o</i><i>n</i><i>-</i><i>s</i><i>o</i><i>r</i><i>t</i><i>:</i><i>·</i><i>T</i><i>a</i><i>g</i><small>16</small></div>
+        <div class="proof-row"><i>·</i><i>e</i><i>a</i><i>c</i><i>h</i><i>·</i><i>m</i><i>o</i><i>o</i><i>n</i><i>·</i><i>r</i><i>o</i><i>c</i><i>k</i><i>↵</i><small>32</small></div>
+        <div class="proof-row"><i>-</i><i>·</i><i>s</i><i>t</i><i>a</i><i>r</i><i>-</i><i>l</i><i>o</i><i>g</i><i>:</i><i>·</i><i>L</i><i>o</i><i>g</i><i>·</i><small>48</small></div>
+        <div class="proof-row"><i>a</i><i>·</i><i>s</i><i>t</i><i>a</i><i>r</i><i>·</i><i>s</i><i>i</i><i>g</i><i>h</i><i>t</i><i>i</i><i>n</i><i>g</i><i>↵</i><small>64</small></div>
+        <div class="cut-rule"></div>
+        <div class="proof-row"><i>·</i><i>b</i><i>y</i><i>·</i><i>s</i><i>a</i><i>m</i><i>p</i><i>l</i><i>e</i><i>·</i><i>t</i><i>y</i><i>p</i><i>e</i><i>.</i><small>80</small></div>
+        <div class="proof-row"><i>·</i><i>i</i><i>n</i><i>·</i><i>t</i><i>h</i><i>e</i><i>·</i><i>j</i><i>o</i><i>u</i><i>r</i><i>n</i><i>a</i><i>l</i><i>.</i><small>96</small></div>
+      </div>
+      <div class="gauge-key" aria-hidden="true"><span>Listed</span><span><i class="key-mark">│</i> Cutoff</span><span><i class="key-mark">▧</i> Outside the budget</span></div></div>
+      <figcaption><bdi dir="ltr"><strong data-db-counter aria-hidden="true">64</strong><span class="db-visually-hidden">64</span> <span class="total">/ 96</span></bdi> <span>characters listed. <small>Local estimate. There’s no guarantee a client will list or load these skills.</small></span></figcaption>
     </figure>
   </header>
-<aside id="works-with" aria-labelledby="works-with-title" style="border-block:1px solid currentColor;padding-block:.65rem;margin-block:1rem">
-  <h2 id="works-with-title">Workflow with <bdi>AttestWright</bdi> and <bdi>MirroredRelease</bdi></h2>
-  <p>Point DescBudget at either product’s shipped <code>skills</code> directory. It reads the frontmatter in the child folder’s <code>SKILL.md</code> and reports lint findings and listing estimates for entries that pass lint.</p>
+<aside id="works-with" aria-labelledby="works-with-title">
+  <svg class="folders" viewBox="0 0 132 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="translate(21 10) rotate(-9 44 40)"><path fill="#ffda39" d="M0 14V5q0-5 5-5h28l8 9h43q5 0 5 5v56H0Z"/><rect y="17" width="89" height="59" rx="4" fill="#fffefa"/><path d="M11 30h44M11 40h33M11 50h47" stroke="#2443e2" stroke-width="4"/></g><g transform="translate(57 39) rotate(6 32 28)"><rect width="63" height="53" rx="4" fill="#2846ed"/><path stroke="white" stroke-width="3" d="M10 13h42M10 23h31M10 33h39"/><path stroke="#ffda39" stroke-width="4" d="M10 43h14"/></g><path d="M109 18l5-9m1 16 10-3M12 83l-8 3m15 4-5 7"/></svg>
+  <div>
+  <h2 id="works-with-title">How the 64 characters are shared</h2>
+  <p>The two skill names and their separators take 27 characters. That leaves 18 for the first description and 19 for the second. The striped rows show the 16 characters cut from each, in order. A dot (·) marks a space and ↵ marks a newline.</p>
+  </div>
 </aside>
   <div class="ruler" aria-hidden="true"><span>Listing start</span><span>Description space</span></div>
   <div class="content">
 <section class="db-section" id="aha" aria-labelledby="aha-title">
-    <h2 id="aha-title">From lint finding to listing estimate</h2><p>This exercise uses synthetic SKILL.md samples. Aim to see the result in under 60 seconds (UNPROVEN).</p>
+    <h2 id="aha-title">From lint finding to listing estimate</h2><p>This exercise uses synthetic SKILL.md samples. Run the first sample, then add quotes to see how much of the description fits.</p>
     <div class="db-lab" id="db-lab">
       <div><label for="db-sample">Choose a sample</label>
         <select id="db-sample"><option value="quotes">Needs quotes</option><option value="fit">Already fits</option><option value="tight">Budget squeezes the description</option></select>
@@ -511,36 +103,27 @@ description: Sort samples: compare moon rocks by color.
 <div><h3>The job</h3><p>Catch malformed descriptions, estimate listing space and spot similar wording before a skill reaches a client.</p></div>
 <div><h3>Why now</h3><p>Agent budgets differ. A description worth reviewing in one listing may be cut or omitted in another modeled listing.</p></div>
 <div><h3>Manual editing</h3><p>Manual edits keep the author in control. DescBudget adds repeatable lint findings and modeled counts for the next review.</p></div>
-<div><h3>General summarizers</h3><p>Summarizers propose shorter wording. DescBudget reads the existing description, reports findings and leaves the edit to the author.</p></div>
+<div><h3>Description length</h3><p>A description must contain text and stay within 1,024 characters. Even a valid description can exceed the available listing space.</p></div>
 <div><h3>Where it stops</h3><p>The linter covers a defined YAML subset. Listing estimates cannot establish live discovery or loading. Token overlap is an editorial signal.</p></div></div>
       <h3>How it works</h3><ol class="db-steps"><li>Point the CLI at the local directory of skill folders.</li><li>Start with the lint findings. Entries with errors are excluded from estimates.</li><li>Review listed lengths and shared tokens, then edit and rerun locally.</li></ol>
       <h3>FAQ</h3>
       <details><summary>Does it edit my files?</summary><p>The CLI reads local metadata without modifying inputs.</p></details><details><summary>Which profiles estimate listing space?</summary><p>Claude Code and Codex. The CLI also has separate same-name collision rules for other clients.</p></details><details><summary>Does overlap mean two skills will compete?</summary><p>Overlap flags wording worth reviewing. Routing depends on the live client.</p></details>
     </section>
-    <section class="db-section" id="blue-ocean" aria-labelledby="blue-title"><h2 id="blue-title">Evidence Gates for AI-assisted work</h2>
-    <p>Lint skill metadata and estimate what fits in a modeled skill listing before you install.</p>
-      <h3>Four Actions</h3><div class="db-cards db-errc"><div><h3>Eliminate</h3><p>Automatic rewriting from the preflight workflow.</p></div>
-<div><h3>Reduce</h3><p>Manual counting and repeated inspection of the same metadata.</p></div>
-<div><h3>Raise</h3><p>Visibility of lint findings, listing inputs and cutoffs.</p></div>
-<div><h3>Create</h3><p>A review that puts syntax findings next to modeled listing pressure and wording overlap.</p></div></div>
-      <figure class="db-canvas"><figcaption><strong>Strategy canvas</strong><p>UNPROVEN · team judgment on workflow emphasis, from 0 (low) to 5 (high).</p></figcaption>
-    <svg viewBox="0 0 564 188" aria-hidden="true" direction="ltr">
-      <path d="M60 158H504" class="db-gridline"/><text x="32" y="162" text-anchor="middle">0</text><path d="M60 132H504" class="db-gridline"/><text x="32" y="136" text-anchor="middle">1</text><path d="M60 106H504" class="db-gridline"/><text x="32" y="110" text-anchor="middle">2</text><path d="M60 80H504" class="db-gridline"/><text x="32" y="84" text-anchor="middle">3</text><path d="M60 54H504" class="db-gridline"/><text x="32" y="58" text-anchor="middle">4</text><path d="M60 28H504" class="db-gridline"/><text x="32" y="32" text-anchor="middle">5</text>
-      <polyline class="db-line db-line-0" points="90,28 218,158 346,158 474,28"/><polyline class="db-line db-line-1" points="90,28 218,158 346,132 474,106"/><polyline class="db-line db-line-2" points="90,158 218,28 346,28 474,28"/>
-      <text x="90" y="180" text-anchor="middle">1</text><text x="218" y="180" text-anchor="middle">2</text><text x="346" y="180" text-anchor="middle">3</text><text x="474" y="180" text-anchor="middle">4</text>
-    </svg>
-    <div class="db-legend"><span><i class="db-line-0"></i>Manual editing</span><span><i class="db-line-1"></i>General summarization</span><span><i class="db-line-2"></i>DescBudget</span></div>
-    <div class="db-table" tabindex="0" role="region" aria-label="Strategy canvas"><table aria-label="Strategy canvas"><thead><tr><th scope="col">Factor</th><th scope="col">1. Rewrite</th><th scope="col">2. Lint feedback</th><th scope="col">3. Listing model</th><th scope="col">4. Human edit control</th></tr></thead><tbody><tr><th scope="row">Manual editing</th><td>5</td><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">General summarization</th><td>5</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">DescBudget</th><td>0</td><td>5</td><td>5</td><td>5</td></tr></tbody></table></div>
-    </figure>
-  <h3>Where this gate fits</h3>
-  <p>After reviewing lint findings, stage skill files for MirroredRelease. To verify a release claim about a selected file with AttestWright, provide the marked release Markdown with its embedded signed statement, the selected file and the public key. Live discovery and activation require a separate host check. <a href="#works-with">See the file handoff</a>.</p>
-  
-      <div class="db-cards"><div><h3>Focus</h3><p>One job leads: review skill metadata before installation.</p></div>
-<div><h3>Divergence</h3><p>The emphasis moves from producing a rewrite to exposing evidence for an edit.</p></div>
-<div><h3>Compelling</h3><p>See what fits before you install.</p></div>
-<div><h3>Who is not served</h3><p>Users looking for a skill marketplace, automatic rewriting or proof of live activation.</p></div></div>
+    <section class="db-section listing-example" id="blue-ocean" aria-labelledby="blue-title">
+      <h2 id="blue-title">Try the 64-character budget locally</h2>
+      <p>To reproduce the meter, create a new <code dir="ltr">demo-skills/</code> directory. Make a folder for each skill using its name and save the sample there as <code>SKILL.md</code>.</p>
+      <div class="db-cards"><div><h3><bdi>moon-sort</bdi></h3><pre dir="ltr" lang="en">---
+name: moon-sort
+description: Tag each moon rock by sample type.
+---</pre></div><div><h3><bdi>star-log</bdi></h3><pre dir="ltr" lang="en">---
+name: star-log
+description: Log a star sighting in the journal.
+---</pre></div></div>
+      <p>Run this command from the project root. The 64-character budget overrides the Codex profile for this example. Both entries shrink from 48 to 32 characters.</p>
+      <code class="install-command" dir="ltr">python3 -I skills/descbudget/scripts/skill_lint.py ./demo-skills --agent codex --codex-budget-chars 64</code>
+      <p><a href="#works-with">See how the budget is shared</a></p>
     </section>
-<section id="play" style="--play-accent:#2230d8;--play-on:#fff"><h2>Keep the words that matter</h2><p class="play-copy">Choose a shorter edit that still fits the sample listing and preserves both required phrases. <a href="./play/index.html">Play the arcade</a></p><p>75-second round · synthetic exercise (UNPROVEN as a measure of skill)</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">Play now</button></div><p class="play-note" id="play-note">Simulated training exercise, not a real scan result.</p><dialog class="play-dialog" id="play-dialog" aria-label="Interactive training game"><div class="play-dialog-bar"><a href="./play/index.html">Open full page</a><button type="button" class="play-close" aria-label="Close">Close</button></div><section class="db-arcade">
+<section id="play"><h2>Keep the words that matter</h2><p class="play-copy">Choose a shorter edit that still fits the sample listing and preserves both required phrases. <a href="./play/index.html">Play the arcade</a></p><p>Each round lasts up to 75 seconds.</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">Play now</button></div><p class="play-note" id="play-note">Simulated training exercise, not a real scan result.</p><dialog class="play-dialog" id="play-dialog" aria-label="Interactive training game"><div class="play-dialog-bar"><a href="./play/index.html">Open full page</a><button type="button" class="play-close" aria-label="Close">Close</button></div><section class="db-arcade">
 <h2 class="arcade-title">DescBudget Arcade</h2><p>Pick the shortest valid edit from the choices. Keep both exact, case-sensitive English trigger phrases. The listing budget counts the skill name, description, and five characters for punctuation, spaces and the newline.</p>
 <div class="hud"><p id="arcade-clock">Time left <bdi id="arcade-time">75</bdi></p><div>Correct edits <bdi id="arcade-score">0</bdi></div></div>
 <div class="controls"><button type="button" id="arcade-start">Start round</button><button type="button" id="arcade-pause" hidden>Pause</button></div>
@@ -564,7 +147,7 @@ description: Sort samples: compare moon rocks by color.
           <div><label for="context">Context window (characters)</label><bdi dir="ltr"><input id="context" type="number" min="1" step="1" required value="100"></bdi></div>
           <div><label for="limit">Cut limit (characters)</label><bdi dir="ltr"><input id="limit" type="number" min="0" step="1" required value="40"></bdi></div>
         </fieldset>
-        <div class="gauge" id="bench-gauge" aria-hidden="true" style="--fit:40%;--over:31%;--cut:40%">
+        <div class="gauge" id="bench-gauge" aria-hidden="true">
           <span class="overflow-fill"></span><span class="cut"></span>
         </div>
         <div class="gauge-key" id="bench-key" aria-hidden="true"><span>Fits</span><span>│ Cutoff</span><span>▧ Overflow</span></div>
@@ -587,14 +170,14 @@ description: Sort samples: compare moon rocks by color.
           <tr><th scope="row">Name</th><td>Lowercase ASCII letters, digits and single separating hyphens. The name must match its folder.</td></tr>
           <tr><th scope="row">Description</th><td>A nonblank string of at most <bdi dir="ltr">1,024</bdi> characters. Some colon and hash patterns require quotes.</td></tr>
           <tr><th scope="row">Same-name collisions</th><td>Use <bdi dir="ltr"><code>--user-root</code></bdi> to compare validated names across user and project roots.</td></tr>
-          <tr><th scope="row">Description overlap</th><td>Shared tokens flag similar wording for editorial review. Routing effects remain UNVERIFIED.</td></tr>
+          <tr><th scope="row">Description overlap</th><td>The CLI flags pairs with shared tokens that meet the similarity threshold. Test routing in the client.</td></tr>
         </tbody>
       </table></div>
     </section>
     <section class="section-split" id="agents">
       <div id="limits">
-        <h2 id="clients-heading">Clients and what is unverified</h2>
-        <p class="note">Live installation, listing text, token conversion, allocation, tie-breaking and collision behavior are UNVERIFIED.</p>
+        <h2 id="clients-heading">Client profiles and limits</h2>
+        <p class="note">These profiles use local estimates and bundled rules. Check installation, listing and same-name conflicts in your client.</p>
         <p class="note">The Claude Code estimate is based on the <bdi dir="ltr"><code>description</code></bdi> field. Its documented cap also includes <bdi dir="ltr"><code>when_to_use</code></bdi>.</p>
       </div>
       <div class="db-table-scroll" tabindex="0" role="region" aria-labelledby="clients-heading"><table aria-labelledby="clients-heading">
@@ -613,7 +196,7 @@ description: Sort samples: compare moon rocks by color.
     </section>
     <section class="section-split" id="install">
       <div>
-        <h2>Install</h2><div class="install-command" id="launch-install" data-command="npx skills add QidarSarhan/descbudget" hidden dir="ltr"><code></code></div>
+        <h2>Install</h2><div class="install-command" id="launch-install" dir="ltr"><code>npx skills add QidarSarhan/descbudget</code></div>
         <p class="note">The paths show adapter layouts in the local repository.</p>
       </div>
       <div><h3 class="manual-title">Manual adapter paths</h3>
@@ -640,7 +223,7 @@ description: Sort samples: compare moon rocks by color.
     <div class="community-header">
       <span class="community-kicker">Get Involved</span>
       <h2 id="community-heading" class="community-title">Join Our Community</h2>
-      <p class="community-subtitle">Whether you are submitting pull requests, or helping others debug, your participation powers this project.</p>
+      <p class="community-subtitle">Report a bug, suggest a clearer example or add a test case.</p>
     </div>
 
     <div class="community-grid">
@@ -658,7 +241,7 @@ description: Sort samples: compare moon rocks by color.
             </div>
             <h3 id="contribute-title" class="card-title">Contribute</h3>
           </div>
-          <p class="card-summary">Help shape the codebase, report defects, join technical architectural discussions, or pick an open issue to start contributing.</p>
+          <p class="card-summary">Start with the issue tracker or review the release notes.</p>
         </div>
 
         <ul class="community-links">
@@ -730,86 +313,14 @@ description: Sort samples: compare moon rocks by color.
 
       <!-- Card 2: Support -->
       </div>
-  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
+  </section>
 </div>
 </main>
-<script>
-(() => {
-  const description = document.getElementById('description');
-  const context = document.getElementById('context');
-  const limit = document.getElementById('limit');
-  const gauge = document.getElementById('bench-gauge');
-  const key = document.getElementById('bench-key');
-  const readout = document.getElementById('bench-readout');
-  const count = document.getElementById('bench-count');
-  const summary = document.getElementById('bench-summary');
-  const windowNote = document.getElementById('window-note');
-  const format = new Intl.NumberFormat(document.documentElement.lang, { numberingSystem: 'latn' });
-
-  function write(template, values) {
-    summary.replaceChildren();
-    for (const part of template.split(/(\{\w+\})/)) {
-      const key = part.slice(1, -1);
-      if (!Object.hasOwn(values, key)) {
-        summary.append(part);
-        continue;
-      }
-      const number = document.createElement('bdi');
-      number.dir = 'ltr';
-      number.textContent = format.format(values[key]);
-      summary.append(number);
-    }
-  }
-
-  function update() {
-    const length = [...description.value].length;
-    count.textContent = format.format(length);
-    const valid = [context, limit].every(input =>
-      input.validity.valid && Number.isSafeInteger(input.valueAsNumber)
-    );
-    if (!valid) {
-      gauge.hidden = true;
-      key.hidden = true;
-      windowNote.hidden = true;
-      write(readout.dataset.invalid, {});
-      return;
-    }
-
-    const windowSize = context.valueAsNumber;
-    const cutoff = Math.min(windowSize, limit.valueAsNumber);
-    const scale = Math.max(windowSize, length);
-    const fits = Math.min(length, cutoff);
-    const over = length - fits;
-    gauge.style.setProperty('--fit', (fits / scale) * 100 + '%');
-    gauge.style.setProperty('--over', (over / scale) * 100 + '%');
-    gauge.style.setProperty('--cut', (cutoff / scale) * 100 + '%');
-    gauge.hidden = false;
-    key.hidden = false;
-    windowNote.hidden = limit.valueAsNumber <= windowSize;
-    write(over ? readout.dataset.over : readout.dataset.fits, { fits, over, cutoff });
-  }
-
-  for (const input of [description, context, limit]) input.addEventListener('input', update);
-  update();
-  document.getElementById('bench-controls').disabled = false;
-})();
-</script>
-
-<footer class="db-foot"><p>Verifiable evidence gates for AI-assisted engineering</p><p><bdi>DescBudget · Apache-2.0</bdi></p><nav aria-label="Product links"><a rel="noopener" href="https://github.com/QidarSarhan/descbudget">Source code</a> <a href="play/index.html">Play</a> <a href="ar/index.html" hreflang="ar" lang="ar">العربية</a> <a rel="noopener" href="https://github.com/QidarSarhan/descbudget/blob/main/LICENSE">Read the license</a></nav><small>Part of OmniMesh</small></footer>
+<footer class="db-foot"><p><bdi>DescBudget · Apache-2.0</bdi></p><nav aria-label="Product links"><a rel="noopener" href="https://github.com/QidarSarhan/descbudget">Source code</a> <a href="play/index.html">Play</a> <a href="ar/index.html" hreflang="ar" lang="ar">العربية</a> <a rel="noopener" href="https://github.com/QidarSarhan/descbudget/blob/main/LICENSE">Read the license</a></nav></footer>
 <script src="./arcade.js" defer></script>
 
-<script src="descbudget-v5.js" defer></script><script>(function launchClient() {
-  document.querySelectorAll('[data-launch-url]').forEach(link=>{
-    const url = link.dataset.launchUrl;
-    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
-      link.href = url;
-      link.hidden = false;
-    }
-  });
-  const install = document.getElementById('launch-install');
-  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
-    install.querySelector('code').textContent = install.dataset.command;
-    install.hidden = false;
-  }
-})();</script></body>
+<script src="descbudget-v5.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="proof.js" defer></script>
+</body>
 </html>

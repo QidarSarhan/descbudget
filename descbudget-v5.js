@@ -46,10 +46,10 @@
     const total = overhead + listed.length;
     const fit = listed.length === characters.length;
     line('p', t('No lint findings in this sample. ' + (fit ? 'Included.' : 'Truncated.'), 'لا ملاحظات فحص في هذه العيّنة. ' + (fit ? 'أُدرج الوصف كاملًا.' : 'اقتُطع جزء من الوصف.')));
-    line('p', t('UNPROVEN · Synthetic override for one entry: ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'UNPROVEN · حدّ اصطناعي مخصّص لإدراج مهارة واحدة. ' + total + ' من ' + budget + ' محرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
+    line('p', t('Local estimate for one sample entry · ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'تقدير محلي لإدراج مهارة واحدة بحدّ افتراضي. ' + total + ' من ' + budget + ' محرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
     line('p', t('Description: ' + listed.length + ' of ' + characters.length + ' characters listed. The total includes the name and separators.', 'أُدرج من الوصف ' + listed.length + ' من أصل ' + characters.length + ' محرفًا. يشمل الإجمالي الاسم والفواصل.'));
     line('pre', '- ' + name + ': ' + listed.join(''), 'ltr');
-    line('p', t('This models one entry with an explicit character budget and no per-entry cap. It does not predict live loading.', 'تحاكي التجربة إدراج مهارة واحدة بميزانية محارف محددة ومن دون حد مستقل للوصف. ولا تتنبأ بالتحميل الفعلي.'));
+    line('p', t('This example sets a total budget with no separate description cap. A client may list or load the skill differently.', 'يفترض المثال ميزانية إجمالية بلا حدّ مستقل للوصف. قد يختلف ما يعرضه التطبيق أو يحمّله.'));
   }
 
   sample.addEventListener('change', () => {
@@ -70,55 +70,4 @@
   preview();
   run.disabled = false;
   line('p', t('Run the sample to check its description and see how it would be listed.', 'افحص وصف العيّنة لترى كيف سيظهر في القائمة التقديرية.'));
-
-  if (!('IntersectionObserver' in window)) return;
-  const hero = byId('db-meter');
-  const counter = hero.querySelector('[data-db-counter]');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const value = Number(counter.textContent);
-  let visible = false;
-  let elapsed = 0;
-  let last;
-  let frame;
-  function step(now) {
-    if (last !== undefined) elapsed += now - last;
-    last = now;
-    const progress = Math.min(elapsed / 680, 1);
-    counter.textContent = Math.round(value * (1 - (1 - progress) ** 3));
-    if (progress < 1) frame = requestAnimationFrame(step);
-  }
-  function sync() {
-    const active = visible && !document.hidden && !motion.matches;
-    hero.classList.toggle('db-motion', !motion.matches);
-    hero.classList.toggle('db-in-view', active);
-    cancelAnimationFrame(frame);
-    last = undefined;
-    if (motion.matches) {
-      counter.textContent = value;
-      elapsed = 680;
-    } else if (active && elapsed < 680) {
-      frame = requestAnimationFrame(step);
-    }
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(hero);
-  motion.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', () => {
-    document.documentElement.classList.toggle('db-document-hidden', document.hidden);
-    sync();
-  });
-
-  const reveals = new IntersectionObserver(entries => {
-    entries.forEach(({target, isIntersecting}) => {
-      target.classList.toggle('db-visible', isIntersecting);
-    });
-  });
-  document.querySelectorAll('.mk-rv, .mk-hi').forEach(el => reveals.observe(el));
-  // The shared feature kit mounts its marquee on DOMContentLoaded.
-  document.addEventListener('DOMContentLoaded', () => {
-    const marquee = document.querySelector('.mkf-marquee');
-    if (marquee) reveals.observe(marquee);
-  });
 })();
