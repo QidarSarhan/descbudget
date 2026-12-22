@@ -1,0 +1,24 @@
+name: Archive check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -I tools/build.py --dist
+      - name: Check release archives
+        uses: QidarSarhan/archiveproof@293356936f540ecec87fd6f6d14b54558ad7cd18 # v0.3.0
+        with:
+          root: dist
+          files: "*.zip"
