@@ -329,7 +329,7 @@
     pause.hidden = true;
     start.hidden = false;
     start.textContent = labels[6];
-    status.textContent = labels[11];
+    status.textContent = labels[10];
     start.focus();
   }
 
@@ -346,8 +346,8 @@
     next.hidden = true;
     if (index === rounds.length) {
       snippet.hidden = true;
-      prompt.textContent = labels[12];
-      next.textContent = labels[13];
+      prompt.textContent = labels[11];
+      next.textContent = labels[12];
       next.hidden = false;
       next.focus();
       return;
@@ -398,7 +398,7 @@
     state = 'paused';
     pause.textContent = labels[4];
     board.hidden = true;
-    status.textContent = labels[10];
+    status.textContent = labels[9];
     if (moveFocus) pause.focus();
   }
 
