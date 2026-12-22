@@ -45,11 +45,11 @@
     const full = overhead + characters.length;
     const total = overhead + listed.length;
     const fit = listed.length === characters.length;
-    line('p', t('No lint findings in this sample. ' + (fit ? 'Included.' : 'Truncated.'), 'لا ملاحظات فحص في هذه العيّنة. ' + (fit ? 'أُدرج الوصف كاملًا.' : 'اقتُطع جزء من الوصف.')));
-    line('p', t('Local estimate for one sample entry · ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'تقدير محلي لمهارة واحدة بحدّ افتراضي. ' + total + ' من ' + budget + ' حرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
-    line('p', t('Description: ' + listed.length + ' of ' + characters.length + ' characters listed. The total includes the name and separators.', 'أُدرج من الوصف ' + listed.length + ' من أصل ' + characters.length + ' حرفًا. يشمل الإجمالي الاسم والفواصل.'));
+    line('p', t('No lint findings in this sample. ' + (fit ? 'Included.' : 'Truncated.'), 'لا ملاحظات فحص في هذه العيّنة. ' + (fit ? 'ظهر الوصف كاملًا.' : 'اقتُطع جزء من الوصف.')));
+    line('p', t('Training estimate · ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'نتيجة التمرين لمهارة واحدة. ' + total + ' من ' + budget + ' حرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
+    line('p', t('The list shows ' + listed.length + ' of ' + characters.length + ' description characters. The total includes the name and separators.', 'ظهر من الوصف ' + listed.length + ' من أصل ' + characters.length + ' حرفًا. يشمل الإجمالي الاسم والفواصل.'));
     line('pre', '- ' + name + ': ' + listed.join(''), 'ltr');
-    line('p', t('This example sets a total budget with no separate description cap. A client may list or load the skill differently.', 'يفترض المثال ميزانية إجمالية بلا حدّ مستقل للوصف. قد يختلف ما يعرضه التطبيق أو يحمّله.'));
+    line('p', t('The exercise uses one total budget and skips the file path that Codex counts.', 'للمجموع حدّ واحد في هذا التمرين، ولا يشمل مسار الملف كما في قائمة Codex.'));
   }
 
   sample.addEventListener('change', () => {

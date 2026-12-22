@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا</title>
-<meta name="description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
+<meta name="description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تحتاج إليها قائمة المهارات في Codex وClaude Code.">
 
 <meta property="og:title" content="DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا">
-<meta property="og:description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
+<meta property="og:description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تحتاج إليها قائمة المهارات في Codex وClaude Code.">
 <meta property="og:type" content="website">
 
 <meta property="og:image:alt" content="DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا">
@@ -23,7 +23,7 @@
                  },
     "@type":  "SoftwareSourceCode",
     "name":  "DescBudget",
-    "description":  "افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.",
+    "description":  "افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تحتاج إليها قائمة المهارات في Codex وClaude Code.",
     "url":  "https://qidarsarhan.github.io/descbudget/ar/",
     "inLanguage":  "ar",
     "programmingLanguage":  "Python"
@@ -53,13 +53,13 @@
 <main id="main" class="wrap" tabindex="-1">
   <header class="hero">
     <div>
-      <p class="kicker">الإصدار <bdi dir="ltr">0.1.1</bdi></p>
-      <h1>افحص أوصاف المهارات.<span>واعرف ما يتّسع منها.<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q124 -3 335 6 L338 12 Q186 7 4 18Z" fill="currentColor"/></svg></span></h1>
-      <p class="lead">افحص بيانات تعريف مهارات الوكلاء دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصافها في القائمة.</p>
+      <p class="kicker">الإصدار <bdi dir="ltr">0.2.0</bdi></p>
+      <h1>افحص مهاراتك.<span>قدّر حجم القائمة.<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q124 -3 335 6 L338 12 Q186 7 4 18Z" fill="currentColor"/></svg></span></h1>
+      <p class="lead">افحص أوصاف المهارات دون اتصال بالإنترنت، وقدّر المساحة التي تحتاج إليها قائمة المهارات. يعرض <bdi dir="ltr">Codex CLI 0.176.0+</bdi> أسماء المهارات ومسارات ملفاتها في القائمة الأولية، ولا يعرض الأوصاف افتراضيًا.</p>
       <div class="actions"><a class="button primary" href="#aha">جرّب بنفسك<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="#strategy">طريقة العمل</a></div>
     </div>
     <figure class="meter db-meter" id="db-meter">
-      <div class="proof-head"><p class="kicker"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h10M3 19h1m4 0h13"/></svg>قائمة تجريبية</p>
+      <div class="proof-head"><p class="kicker"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h10M3 19h1m4 0h13"/></svg>محاكاة <bdi dir="ltr">Claude Code</bdi></p>
         <button type="button" hidden aria-label="إعادة عرض عدّ الحروف" title="إعادة عرض عدّ الحروف" data-replay="إعادة عرض عدّ الحروف" data-finish="عرض النتيجة النهائية"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" /></svg></button></div>
       <div class="proof-body">
       <div class="proof" dir="ltr" lang="en" aria-hidden="true">
@@ -79,13 +79,13 @@
   <svg class="folders" viewBox="0 0 132 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="translate(21 10) rotate(-9 44 40)"><path fill="#ffda39" d="M0 14V5q0-5 5-5h28l8 9h43q5 0 5 5v56H0Z"/><rect y="17" width="89" height="59" rx="4" fill="#fffefa"/><path d="M11 30h44M11 40h33M11 50h47" stroke="#2443e2" stroke-width="4"/></g><g transform="translate(57 39) rotate(6 32 28)"><rect width="63" height="53" rx="4" fill="#2846ed"/><path stroke="white" stroke-width="3" d="M10 13h42M10 23h31M10 33h39"/><path stroke="#ffda39" stroke-width="4" d="M10 43h14"/></g><path d="M109 18l5-9m1 16 10-3M12 83l-8 3m15 4-5 7"/></svg>
   <div>
   <h2 id="works-with-title">كيف تتوزّع الحروف الـ64؟</h2>
-  <p>يشمل العدّ الحروف والأرقام والمسافات والرموز. يشغل اسما المهارتين والفواصل 27 حرفًا، فيتبقّى 18 حرفًا للوصف الأول و19 للثاني. يعرض الصفّان المخطّطان بالترتيب ما اقتُطع من كل وصف، وهو 16 حرفًا. ترمز النقطة (·) إلى مسافة، والرمز <bdi>↵</bdi> إلى سطر جديد.</p>
+  <p>في محاكاة <bdi>Claude Code</bdi>، يشغل اسما المهارتين والفواصل 27 حرفًا، فيتبقّى 18 حرفًا للوصف الأول و19 للثاني. يعرض كل صفّ مخطّط الحروف الـ16 التي حُذفت من أحد الوصفين. ترمز النقطة (·) إلى مسافة، والرمز <bdi>↵</bdi> إلى سطر جديد. <a href="#blue-ocean">جرّب المثال محليًا</a></p>
   </div>
 </aside>
   <div class="ruler" aria-hidden="true"><span>بداية القائمة</span><span>مساحة الأوصاف</span></div>
   <div class="content">
 <section class="db-section" id="aha" aria-labelledby="aha-title">
-    <h2 id="aha-title">من فحص الوصف إلى تقدير مساحته</h2><p>يستخدم هذا التمرين عيّنات تجريبية من ملفات SKILL.md. افحص العيّنة الأولى، ثم أضف علامتَي الاقتباس لترى كم يتّسع من الوصف.</p>
+    <h2 id="aha-title">من فحص الوصف إلى تقدير مساحته</h2><p>افحص العيّنة الأولى، ثم أضف علامتَي الاقتباس لترى كم حرفًا من الوصف سيظهر في القائمة. يحسب هذا التمرين اسم المهارة ووصفها وخمسة أحرف للفواصل، من دون مسار الملف الذي يدخل في حساب <bdi>Codex</bdi>.</p>
     <div class="db-lab" id="db-lab">
       <div><label for="db-sample">اختر عيّنة</label>
         <select id="db-sample"><option value="quotes">وصف يحتاج إلى علامتَي اقتباس</option><option value="fit">وصف تتّسع له القائمة</option><option value="tight">ميزانية تقتطع جزءًا من الوصف</option></select>
@@ -105,13 +105,16 @@ description: Sort samples: compare moon rocks by color.
 <div><h3>التحرير اليدوي</h3><p>يبقى القرار بيد المؤلف. تضيف DescBudget ملاحظات فحص قابلة للتكرار وأطوالًا تقديرية للمراجعة التالية.</p></div>
 <div><h3>طول الوصف</h3><p>يجب ألا يكون الوصف فارغًا وألا يتجاوز 1,024 حرفًا. وقد يتجاوز الوصف الصالح المساحة المتاحة في القائمة.</p></div>
 <div><h3>حدود الأداة</h3><p>يغطي الفحص مجموعة محددة من صيغ YAML. تقديرات المساحة لا تثبت اكتشاف المهارة أو تحميلها. تشابه الكلمات إشارة للمراجعة التحريرية.</p></div></div>
-      <h3>كيف تعمل؟</h3><ol class="db-steps"><li>وجّه أداة سطر الأوامر إلى المجلد المحلي الذي يضم مجلدات المهارات.</li><li>ابدأ بمراجعة ملاحظات الفحص. تُستبعد الملفات التي بها أخطاء من التقديرات.</li><li>راجع أطوال الأوصاف والكلمات المشتركة، ثم حرّر الأوصاف وأعد الفحص محليًا.</li></ol>
+      <h3>كيف تعمل؟</h3><ol class="db-steps"><li>وجّه أداة سطر الأوامر إلى المجلد المحلي الذي يضم مجلدات المهارات.</li><li>ابدأ بمراجعة ملاحظات الفحص. تُستبعد الملفات التي بها أخطاء من التقديرات.</li><li>راجع المساحة التي تشغلها كل مهارة والكلمات المشتركة بين الأوصاف، ثم عدّل النص وأعد الفحص محليًا.</li></ol>
       <h3>أسئلة شائعة</h3>
-      <details><summary>هل تعدّل ملفاتي؟</summary><p>تقرأ أداة سطر الأوامر البيانات الوصفية المحلية دون تعديل الملفات المدخلة.</p></details><details><summary>لأي تطبيقات تقدّر المساحة؟</summary><p>Claude Code وCodex. وتوجد قواعد مستقلة لفحص تكرار الأسماء في تطبيقات أخرى.</p></details><details><summary>هل يعني التشابه أن المهارتين ستتنافسان؟</summary><p>التشابه يلفت النظر إلى صياغة تستحق المراجعة. اختيار المهارة يتوقف على سلوك التطبيق الفعلي.</p></details>
+      <details><summary>هل تعدّل ملفاتي؟</summary><p>تقرأ أداة سطر الأوامر البيانات الوصفية المحلية دون تعديل الملفات المدخلة.</p></details><details><summary>ما التطبيقات التي تقدّر الأداة حجم قائمة المهارات فيها؟</summary><p>يقدّر <bdi>DescBudget 0.2.0</bdi> حجم القائمة في <bdi>Claude Code</bdi> و<bdi>Codex</bdi>. ويفحص تعارض الأسماء في ثمانية تطبيقات، كل تطبيق على حدة.</p></details>
+      <details><summary>لماذا أفحص الوصف إذا كان لا يظهر في قائمة <bdi>Codex</bdi>؟</summary><p>لا يعرض <bdi dir="ltr">Codex CLI 0.176.0+</bdi> الأوصاف افتراضيًا، لكن كل مهارة تحتاج إلى وصف صالح في ملف <bdi>SKILL.md</bdi>. وتقارن الأداة الأوصاف أيضًا لتنبّهك إلى تشابه الصياغة.</p></details>
+      <details><summary>كيف أجعل التقدير أقرب إلى إعدادات <bdi>Codex</bdi> لديّ؟</summary><p>تفترض الأداة أن مجلدات المهارات تقع داخل <code dir="ltr">~/.agents/skills</code>. استخدم <code dir="ltr">--codex-location-prefix DIR</code> وحدّد المجلد الفعلي الذي يضمّها. كلما طالت المسارات، قلّت المساحة المتاحة لبقية المهارات.</p><p>استخدم <code dir="ltr">--codex-descriptions</code> لمحاكاة الإصدار <bdi>0.175.0</bdi> أو تطبيق أعدت تشغيله بعد ضبط <code dir="ltr">omit_skill_descriptions = false</code> ضمن <code dir="ltr">[features]</code> في ملف <code dir="ltr">~/.codex/config.toml</code>. لا تغيّر الأداة هذا الملف.</p></details>
+      <details><summary>هل يعني التشابه أن المهارتين ستتنافسان؟</summary><p>التشابه يلفت النظر إلى صياغة تستحق المراجعة. اختيار المهارة يتوقف على سلوك التطبيق الفعلي.</p></details>
     </section>
     <section class="db-section listing-example" id="blue-ocean" aria-labelledby="blue-title">
-      <h2 id="blue-title">جرّب ميزانية الـ64 حرفًا محليًا</h2>
-      <p>للحصول على نتيجة العدّاد نفسها، أنشئ مجلدًا جديدًا باسم <code dir="ltr">demo-skills/</code>. أنشئ داخله مجلدًا باسم كل مهارة واحفظ فيه العيّنة في ملف <code>SKILL.md</code>.</p>
+      <h2 id="blue-title">جرّب محاكاة <bdi>Claude Code</bdi> محليًا</h2>
+      <p>في المجلد الرئيسي لمشروع <bdi>DescBudget 0.2.0</bdi>، أنشئ مجلدًا جديدًا باسم <code dir="ltr">demo-skills/</code>. أنشئ داخله مجلدًا باسم كل مهارة واحفظ فيه العيّنة في ملف <code>SKILL.md</code>.</p>
       <div class="db-cards"><div><h3><bdi>moon-sort</bdi></h3><pre dir="ltr" lang="en">---
 name: moon-sort
 description: Tag each moon rock by sample type.
@@ -119,12 +122,12 @@ description: Tag each moon rock by sample type.
 name: star-log
 description: Log a star sighting in the journal.
 ---</pre></div></div>
-      <p>شغّل الأمر التالي من المجلد الرئيسي للمشروع. يحدّد هذا المثال ميزانية من 64 حرفًا بدلًا من القيمة الافتراضية لملف <bdi>Codex</bdi>. ينخفض نصيب كل مهارة من 48 إلى 32 حرفًا.</p>
-      <code class="install-command" dir="ltr">python3 -I skills/descbudget/scripts/skill_lint.py ./demo-skills --agent codex --codex-budget-chars 64</code>
-      <p><a href="#works-with">شاهد كيف توزّعت الحروف</a></p>
+      <p>شغّل هذا الأمر من المجلد الرئيسي للمشروع لتحديد ميزانية من 64 حرفًا في محاكاة <bdi>Claude Code</bdi>.</p>
+      <code class="install-command" dir="ltr">python3 -I skills/descbudget/scripts/skill_lint.py ./demo-skills --agent claude-code --claude-code-budget-chars 64</code>
+      <p>تعرض القائمة 64 حرفًا من أصل 96. ينخفض نصيب كل مهارة من 48 إلى 32 حرفًا. <a href="#works-with">شاهد كيف توزّعت الحروف</a></p>
     </section>
-<section id="play"><h2>اختصر الوصف وأبقِ الكلمات المهمة</h2><p class="play-copy">اختر صياغة أقصر تتّسع لها القائمة وتُبقي العبارتين المطلوبتين. <a href="./play/index.html">افتح اللعبة</a></p><p>تستغرق الجولة ٧٥ ثانية كحدّ أقصى.</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب الآن</button></div><p class="play-note" id="play-note">هذا تمرين تدريبي بالمحاكاة، وليس نتيجة فحص حقيقية.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><a href="./play/index.html">افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><section class="db-arcade">
-<h2 class="arcade-title">لعبة DescBudget</h2><p>اختر أقصر صياغة صالحة من الخيارات. أبقِ عبارتي التفعيل بالإنجليزية كما هما، مع مراعاة حالة الأحرف. يشمل الحد اسم المهارة ووصفها وخمس خانات لعلامات الترقيم والمسافات ورمز السطر الجديد.</p>
+<section id="play"><h2>اختصر الوصف وأبقِ الكلمات المهمة</h2><p class="play-copy">اختر صياغة أقصر تتّسع لها القائمة وتُبقي العبارتين المطلوبتين. <a href="./play/index.html">افتح اللعبة</a></p><p>تستغرق الجولة ٧٥ ثانية كحدّ أقصى.</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب الآن</button></div><p class="play-note" id="play-note">تحسب هذه اللعبة حروف الوصف دون مسار الملف.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><a href="./play/index.html">افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><section class="db-arcade">
+<h2 class="arcade-title">لعبة DescBudget</h2><p>اختر أقصر صياغة تتّسع لها القائمة وتُبقي العبارتين الإنجليزيتين كما هما، مع مراعاة حالة الأحرف. تحسب اللعبة اسم المهارة ووصفها وخمسة أحرف لعلامات الترقيم والمسافات ورمز السطر الجديد. أمّا <bdi>Codex</bdi> فيحسب مسار الملف أيضًا، ويستبعد الوصف افتراضيًا.</p>
 <div class="hud"><p id="arcade-clock">الوقت المتبقي <bdi id="arcade-time">75</bdi></p><div>الخيارات الصحيحة <bdi id="arcade-score">0</bdi></div></div>
 <div class="controls"><button type="button" id="arcade-start">ابدأ الجولة</button><button type="button" id="arcade-pause" hidden>أوقف مؤقتًا</button></div>
 <section class="board" id="arcade-board" hidden aria-labelledby="arcade-prompt"><h2 id="arcade-prompt" tabindex="-1"></h2><pre id="arcade-snippet" dir="ltr" lang="en"></pre><div id="arcade-choices"></div><p role="status" id="arcade-feedback"></p><button type="button" id="arcade-next" hidden>الوصف التالي</button></section>
@@ -135,8 +138,8 @@ description: Log a star sighting in the journal.
     <section class="section-split" id="how">
       <div>
         <h2 id="bench">مختبر الميزانية</h2>
-        <p class="note" id="bench-model">مثال خيالي يستند إلى نموذج توضيحي. لا يقيس هذا النموذج أداء أي تطبيق.</p>
-        <p class="note" id="bench-help">يعدّ النموذج نقاط ترميز يونيكود في وصف واحد ضمن نافذة خيالية، ويقتطع النص عند أصغر الحدّين.</p>
+        <p class="note" id="bench-model">يحسب هذا التمرين حروف وصف واحد فقط. ولا يحسب اسم المهارة أو مسار الملف، لذا تختلف النتيجة عن تقدير حجم قائمة <bdi>Codex</bdi>.</p>
+        <p class="note" id="bench-help">تُحسب كل نقطة ترميز في يونيكود حرفًا واحدًا. ويتوقّف عرض النص عند أصغر الحدّين.</p>
       </div>
       <div class="bench">
         <fieldset id="bench-controls" class="bench-controls" disabled aria-label="مختبر الميزانية" aria-describedby="bench-model bench-help">
@@ -176,11 +179,11 @@ description: Log a star sighting in the journal.
     </section>
     <section class="section-split" id="agents">
       <div id="limits">
-        <h2 id="clients-heading">ملفات التطبيقات وحدود التقدير</h2>
-        <p class="note">تعتمد هذه الملفات على تقديرات محلية وقواعد مرفقة بالأداة. تحقّق من التثبيت والظهور في القائمة وتعارض الأسماء في تطبيقك.</p>
-        <p class="note">يعتمد تقدير <bdi>Claude Code</bdi> على حقل <bdi dir="ltr"><code>description</code></bdi>، بينما يشمل الحدّ الموثّق حقل <bdi dir="ltr"><code>when_to_use</code></bdi> أيضًا.</p>
+        <h2 id="clients-heading">كيف يُقدّر حجم القائمة في كل تطبيق؟</h2>
+        <p class="note">تقدّر الأداة حجم القائمة محليًا. ويخصّ العمود الأخير قواعد تعارض الأسماء وحدها.</p>
+        <p class="note">يخصّص <bdi>Claude Code</bdi> للقائمة <bdi dir="ltr">1%</bdi> من نافذة السياق. تطبّق الأداة حدّ 1,536 حرفًا على حقل <code dir="ltr">description</code> وحده. ويحسب التطبيق حقل <code dir="ltr">when_to_use</code> أيضًا، ويراعي سجلّ الاستخدام عندما تضيق المساحة.</p>
       </div>
-      <div class="db-table-scroll" tabindex="0" role="region" aria-labelledby="clients-heading"><table aria-labelledby="clients-heading">
+      <div><div class="db-table-scroll" tabindex="0" role="region" aria-labelledby="clients-heading"><table aria-labelledby="clients-heading">
         <thead><tr><th scope="col">التطبيق</th><th scope="col">نموذج القائمة</th><th scope="col">سند قاعدة تعارض الأسماء</th></tr></thead>
         <tbody>
           <tr><th scope="row"><bdi dir="ltr">Claude Code</bdi></th><td>تقدير جزئي</td><td>رسمي</td></tr>
@@ -193,6 +196,10 @@ description: Log a star sighting in the journal.
           <tr><th scope="row"><bdi dir="ltr">OpenCode</bdi></th><td>غير متاح</td><td>غير معروف</td></tr>
         </tbody>
       </table></div>
+        <h3>ما المساحة التي يخصّصها <bdi>Codex</bdi> للقائمة؟</h3>
+        <p class="note">يخصّص التطبيق للأسماء ومسارات الملفات في القائمة الأولية ما يصل إلى <bdi dir="ltr">2%</bdi> من نافذة السياق. إذا كان حجم النافذة مجهولًا، تفترض الأداة أن المساحة المتاحة 8,000 حرف. استخدم <code dir="ltr">--codex-max-context-tokens N</code> لمحاكاة إعداد <code dir="ltr">skills.max_context_tokens</code> بحدّ أقصى قدره 10,000 رمز. وتحسب الأداة افتراضيًا أربعة أحرف لكل رمز.</p>
+        <p class="note">إذا فعّلت عرض الأوصاف وضاقت المساحة، تختصر الأداة الأوصاف أولًا. وإذا لم تتّسع القائمة بعد ذلك للأسماء والمسارات كاملةً، تستبعد الأداة بعض المهارات وتعرض تحذيرًا. <a href="https://learn.chatgpt.com/docs/build-skills">دليل <bdi>OpenAI</bdi> للمهارات</a></p>
+      </div>
     </section>
     <section class="section-split" id="install">
       <div>
