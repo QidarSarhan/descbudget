@@ -372,7 +372,7 @@ def gen_chat_prompt(src):
 #   none      nothing to copy
 VENDORS = [
     {"dir": "claude", "title": "Claude.ai (web, desktop, mobile)", "layout": "skill", "status": "docs",
-     "steps": ["Zip the `{name}` folder so that `{name}/SKILL.md` is inside the zip (or use `dist/{name}-skill.zip` from a release).",
+     "steps": ["Zip the `{name}` folder so that `{name}/SKILL.md` is inside the zip. Alternatively, download `{name}-skill.zip` from a release.",
                "Claude.ai: Settings > Capabilities > Skills > Upload skill, and choose the zip.",
                "Ask for the task; Claude loads the skill when the request matches its description."],
      "note": "Upload requires Skills and code execution. In that account, start a new chat and request the bundled example."},
@@ -389,7 +389,7 @@ VENDORS = [
     {"dir": "codex", "title": "OpenAI Codex (CLI, IDE extension, app)", "layout": "skill", "status": "docs",
      "steps": ["Copy `{name}` to `.agents/skills/{name}` (project) or `~/.agents/skills/{name}` (all projects).",
                "Windows user folder: `%USERPROFILE%\\.agents\\skills\\{name}`.",
-               "Restart Codex, then type `${name}` or describe the task. `agents/openai.yaml` supplies the display name and policy."]},
+               "Restart Codex, then type `${name}` or describe the task. `{name}/agents/openai.yaml` supplies the display name and policy."]},
     {"dir": "gemini", "title": "Gemini (web and app, Gems)", "layout": "chat", "status": "docs",
      "steps": ["Create a Gem and paste `chat-prompt.md` into its instructions (or paste it at the start of a chat).",
                "Upload the `{name}` folder files as Gem knowledge if you want the references available.",

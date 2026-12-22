@@ -5,6 +5,6 @@ Status: Run the build check for package layout. For client discovery, follow the
 
 1. Copy `descbudget` to `.agents/skills/descbudget` (project) or `~/.agents/skills/descbudget` (all projects).
 2. Windows user folder: `%USERPROFILE%\.agents\skills\descbudget`.
-3. Restart Codex, then type `$descbudget` or describe the task. `agents/openai.yaml` supplies the display name and policy.
+3. Restart Codex, then type `$descbudget` or describe the task. `descbudget/agents/openai.yaml` supplies the display name and policy.
 
 Scripts target Python 3.11 through 3.14 with the standard library. Windows: `py -3 -I`; macOS/Linux: `python3 -I`.
