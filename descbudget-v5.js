@@ -34,7 +34,7 @@
     // The lab exercises this plain-scalar rule on authored fixtures.
     if (!quoted && /:\s/.test(description)) {
       line('p', t('Lint finding · A colon followed by a space needs quotes in this description.', 'ملاحظة فحص · يجب وضع هذا الوصف بين علامتَي اقتباس لأن بعد النقطتين مسافة.'));
-      line('p', t('Excluded from the listing estimate. Quote the sample to see what fits.', 'استُبعدت العيّنة من تقدير الإدراج. ضع الوصف بين علامتَي اقتباس لترى ما تتّسع له القائمة.'));
+      line('p', t('Excluded from the listing estimate. Quote the sample to see what fits.', 'استُبعدت العيّنة من التقدير. ضع الوصف بين علامتَي اقتباس لترى ما تتّسع له القائمة.'));
       quote.hidden = false;
       return;
     }
@@ -46,8 +46,8 @@
     const total = overhead + listed.length;
     const fit = listed.length === characters.length;
     line('p', t('No lint findings in this sample. ' + (fit ? 'Included.' : 'Truncated.'), 'لا ملاحظات فحص في هذه العيّنة. ' + (fit ? 'أُدرج الوصف كاملًا.' : 'اقتُطع جزء من الوصف.')));
-    line('p', t('Local estimate for one sample entry · ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'تقدير محلي لإدراج مهارة واحدة بحدّ افتراضي. ' + total + ' من ' + budget + ' محرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
-    line('p', t('Description: ' + listed.length + ' of ' + characters.length + ' characters listed. The total includes the name and separators.', 'أُدرج من الوصف ' + listed.length + ' من أصل ' + characters.length + ' محرفًا. يشمل الإجمالي الاسم والفواصل.'));
+    line('p', t('Local estimate for one sample entry · ' + total + ' / ' + budget + ' listing characters (' + full + ' before limits).', 'تقدير محلي لمهارة واحدة بحدّ افتراضي. ' + total + ' من ' + budget + ' حرفًا في القائمة (' + full + ' قبل تطبيق الحد).'));
+    line('p', t('Description: ' + listed.length + ' of ' + characters.length + ' characters listed. The total includes the name and separators.', 'أُدرج من الوصف ' + listed.length + ' من أصل ' + characters.length + ' حرفًا. يشمل الإجمالي الاسم والفواصل.'));
     line('pre', '- ' + name + ': ' + listed.join(''), 'ltr');
     line('p', t('This example sets a total budget with no separate description cap. A client may list or load the skill differently.', 'يفترض المثال ميزانية إجمالية بلا حدّ مستقل للوصف. قد يختلف ما يعرضه التطبيق أو يحمّله.'));
   }

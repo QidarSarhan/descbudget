@@ -154,7 +154,7 @@
     "ar": {
       "rounds": [
         {
-          "prompt": "اختصر الإدراج إلى 66 محرفًا أو أقل. أبقِ عبارتي «invoice totals» و«tax mismatch» كما هما.",
+          "prompt": "اختصر النص إلى 66 حرفًا أو أقل. أبقِ عبارتي «invoice totals» و«tax mismatch» كما هما.",
           "snippet": "name: invoice-check\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Review invoice totals and flag a tax mismatch. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
@@ -165,17 +165,17 @@
             {
               "text": "Review invoice totals and flag a tax mismatch.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 64 محرفًا من أصل 66."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 64 حرفًا من أصل 66."
             },
             {
               "text": "Use this skill to review invoice totals and flag a tax mismatch.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 82 محرفًا، وهو يتجاوز الحد البالغ 66 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 82 حرفًا، وهو يتجاوز الحد البالغ 66 حرفًا."
             }
           ]
         },
         {
-          "prompt": "اختصر الإدراج إلى 68 محرفًا أو أقل. أبقِ عبارتي «schema migration» و«lock timeout» كما هما.",
+          "prompt": "اختصر النص إلى 68 حرفًا أو أقل. أبقِ عبارتي «schema migration» و«lock timeout» كما هما.",
           "snippet": "name: migration-audit\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Review schema migration for lock timeout risk. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
@@ -186,23 +186,23 @@
             {
               "text": "Use this skill to review schema migration for lock timeout risk.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 84 محرفًا، وهو يتجاوز الحد البالغ 68 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 84 حرفًا، وهو يتجاوز الحد البالغ 68 حرفًا."
             },
             {
               "text": "Review schema migration for lock timeout risk.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 66 محرفًا من أصل 68."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 66 حرفًا من أصل 68."
             }
           ]
         },
         {
-          "prompt": "اختصر الإدراج إلى 61 محرفًا أو أقل. أبقِ عبارتي «API token» و«secret rotation» كما هما.",
+          "prompt": "اختصر النص إلى 61 حرفًا أو أقل. أبقِ عبارتي «API token» و«secret rotation» كما هما.",
           "snippet": "name: token-review\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Check API token scope and secret rotation. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
               "text": "Check API token scope and secret rotation.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 59 محرفًا من أصل 61."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 59 حرفًا من أصل 61."
             },
             {
               "text": "Check API token scope and access rules.",
@@ -212,12 +212,12 @@
             {
               "text": "Use this skill to check API token scope and secret rotation.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 77 محرفًا، وهو يتجاوز الحد البالغ 61 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 77 حرفًا، وهو يتجاوز الحد البالغ 61 حرفًا."
             }
           ]
         },
         {
-          "prompt": "اختصر الإدراج إلى 60 محرفًا أو أقل. أبقِ عبارتي «CSV import» و«balance check» كما هما.",
+          "prompt": "اختصر النص إلى 60 حرفًا أو أقل. أبقِ عبارتي «CSV import» و«balance check» كما هما.",
           "snippet": "name: csv-balance\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Review CSV import and run a balance check. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
@@ -228,17 +228,17 @@
             {
               "text": "Use this skill to review CSV import and run a balance check.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 76 محرفًا، وهو يتجاوز الحد البالغ 60 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 76 حرفًا، وهو يتجاوز الحد البالغ 60 حرفًا."
             },
             {
               "text": "Review CSV import and run a balance check.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 58 محرفًا من أصل 60."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 58 حرفًا من أصل 60."
             }
           ]
         },
         {
-          "prompt": "اختصر الإدراج إلى 71 محرفًا أو أقل. أبقِ عبارتي «webhook signature» و«duplicate event» كما هما.",
+          "prompt": "اختصر النص إلى 71 حرفًا أو أقل. أبقِ عبارتي «webhook signature» و«duplicate event» كما هما.",
           "snippet": "name: webhook-review\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Verify webhook signature and flag duplicate event. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
@@ -249,23 +249,23 @@
             {
               "text": "Verify webhook signature and flag duplicate event.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 69 محرفًا من أصل 71."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 69 حرفًا من أصل 71."
             },
             {
               "text": "Use this skill to verify webhook signature and flag duplicate event.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 87 محرفًا، وهو يتجاوز الحد البالغ 71 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 87 حرفًا، وهو يتجاوز الحد البالغ 71 حرفًا."
             }
           ]
         },
         {
-          "prompt": "اختصر الإدراج إلى 66 محرفًا أو أقل. أبقِ عبارتي «OpenAPI diff» و«breaking change» كما هما.",
+          "prompt": "اختصر النص إلى 66 حرفًا أو أقل. أبقِ عبارتي «OpenAPI diff» و«breaking change» كما هما.",
           "snippet": "name: contract-check\ndescription: >-\n  Use this skill whenever you need a detailed walkthrough of the following task: Review OpenAPI diff for breaking change risk. It can guide you from the initial review through the final follow-up.",
           "options": [
             {
               "text": "Review OpenAPI diff for breaking change risk.",
               "correct": true,
-              "feedback": "بقيت العبارتان كما هما، وطول الإدراج 64 محرفًا من أصل 66."
+              "feedback": "بقيت العبارتان كما هما، وطول النص 64 حرفًا من أصل 66."
             },
             {
               "text": "Review OpenAPI diff for compatibility.",
@@ -275,13 +275,13 @@
             {
               "text": "Use this skill to review OpenAPI diff for breaking change risk.",
               "correct": false,
-              "feedback": "العبارتان موجودتان، لكن طول الإدراج 82 محرفًا، وهو يتجاوز الحد البالغ 66 محرفًا."
+              "feedback": "العبارتان موجودتان، لكن طول النص 82 حرفًا، وهو يتجاوز الحد البالغ 66 حرفًا."
             }
           ]
         }
       ],
       "labels": [
-        "أركيد DescBudget",
+        "لعبة DescBudget",
         "العودة إلى DescBudget",
         "ابدأ الجولة",
         "أوقف مؤقتًا",
@@ -294,7 +294,7 @@
         "انتهت الجولة.",
         "راجعت كل الأوصاف. يمكنك انتظار انتهاء الوقت أو إنهاء الجولة الآن.",
         "أنه الجولة",
-        "تمرين اصطناعي. مدة الجولة ٧٥ ثانية وفق قواعد اللعبة. تبقى النتيجة على هذه الصفحة."
+        "تمرين تجريبي. مدة الجولة ٧٥ ثانية وفق قواعد اللعبة. تبقى النتيجة على هذه الصفحة."
       ]
     }
   };

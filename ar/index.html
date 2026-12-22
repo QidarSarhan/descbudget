@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا</title>
-<meta name="description" content="افحص ترويسات SKILL.md لمهارات الوكلاء دون اتصال، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
+<meta name="description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
 
 <meta property="og:title" content="DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا">
-<meta property="og:description" content="افحص ترويسات SKILL.md لمهارات الوكلاء دون اتصال، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
+<meta property="og:description" content="افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.">
 <meta property="og:type" content="website">
 
 <meta property="og:image:alt" content="DescBudget · فحص مهارات الوكلاء وتقدير مساحة قوائمها محليًا">
@@ -23,7 +23,7 @@
                  },
     "@type":  "SoftwareSourceCode",
     "name":  "DescBudget",
-    "description":  "افحص ترويسات SKILL.md لمهارات الوكلاء دون اتصال، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.",
+    "description":  "افحص بيانات التعريف في ملفات SKILL.md دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصاف المهارات في القائمة.",
     "url":  "https://qidarsarhan.github.io/descbudget/ar/",
     "inLanguage":  "ar",
     "programmingLanguage":  "Python"
@@ -47,7 +47,7 @@
 <header class="masthead">
   <nav class="wrap" aria-label="التنقل الرئيسي">
     <a class="brand" href="#top"><img src="../logo.svg" width="36" height="36" alt=""><bdi>DescBudget</bdi></a>
-    <div class="links"><a href="#bench">مختبر الميزانية</a><a href="#agents">تغطية العملاء</a><a href="#install">التثبيت</a><a href="../index.html" hreflang="en" lang="en" dir="ltr"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.7" ry="9"/><path d="M3 12h18"/></svg>English</a></div>
+    <div class="links"><a href="#bench">مختبر الميزانية</a><a href="#agents">التطبيقات</a><a href="#install">التثبيت</a><a href="../index.html" hreflang="en" lang="en" dir="ltr"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.7" ry="9"/><path d="M3 12h18"/></svg>English</a></div>
   </nav>
 </header>
 <main id="main" class="wrap" tabindex="-1">
@@ -55,12 +55,12 @@
     <div>
       <p class="kicker">الإصدار <bdi dir="ltr">0.1.1</bdi></p>
       <h1>افحص أوصاف المهارات.<span>واعرف ما يتّسع منها.<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q124 -3 335 6 L338 12 Q186 7 4 18Z" fill="currentColor"/></svg></span></h1>
-      <p class="lead">افحص ترويسات مهارات الوكلاء دون اتصال، وقدّر المساحة التي تشغلها أوصافها في القائمة.</p>
-      <div class="actions"><a class="button primary" href="#aha">جرّب مختبر الإدراج<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="#strategy">طريقة العمل</a></div>
+      <p class="lead">افحص بيانات تعريف مهارات الوكلاء دون اتصال بالإنترنت، وقدّر المساحة التي تشغلها أوصافها في القائمة.</p>
+      <div class="actions"><a class="button primary" href="#aha">جرّب بنفسك<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="#strategy">طريقة العمل</a></div>
     </div>
     <figure class="meter db-meter" id="db-meter">
-      <div class="proof-head"><p class="kicker"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h10M3 19h1m4 0h13"/></svg>إدراج اصطناعي</p>
-        <button type="button" hidden aria-label="إعادة عرض عدّ المحارف" title="إعادة عرض عدّ المحارف" data-replay="إعادة عرض عدّ المحارف" data-finish="عرض النتيجة النهائية"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" /></svg></button></div>
+      <div class="proof-head"><p class="kicker"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h1m4 0h13M3 12h1m4 0h10M3 19h1m4 0h13"/></svg>قائمة تجريبية</p>
+        <button type="button" hidden aria-label="إعادة عرض عدّ الحروف" title="إعادة عرض عدّ الحروف" data-replay="إعادة عرض عدّ الحروف" data-finish="عرض النتيجة النهائية"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" /></svg></button></div>
       <div class="proof-body">
       <div class="proof" dir="ltr" lang="en" aria-hidden="true">
         <div class="proof-row"><i>-</i><i>·</i><i>m</i><i>o</i><i>o</i><i>n</i><i>-</i><i>s</i><i>o</i><i>r</i><i>t</i><i>:</i><i>·</i><i>T</i><i>a</i><i>g</i><small>16</small></div>
@@ -72,45 +72,45 @@
         <div class="proof-row"><i>·</i><i>i</i><i>n</i><i>·</i><i>t</i><i>h</i><i>e</i><i>·</i><i>j</i><i>o</i><i>u</i><i>r</i><i>n</i><i>a</i><i>l</i><i>.</i><small>96</small></div>
       </div>
       <div class="gauge-key" aria-hidden="true"><span>ضمن الحد</span><span><i class="key-mark">│</i> موضع القطع</span><span><i class="key-mark">▧</i> خارج الميزانية</span></div></div>
-      <figcaption><bdi dir="ltr"><strong data-db-counter aria-hidden="true">64</strong><span class="db-visually-hidden">64</span> <span class="total">/ 96</span></bdi> <span>محرفًا في القائمة. <small>تقدير محلي. لا يضمن أن يعرض التطبيق هذه المهارات أو يحمّلها.</small></span></figcaption>
+      <figcaption><bdi dir="ltr"><strong data-db-counter aria-hidden="true">64</strong><span class="db-visually-hidden">64</span> <span class="total">/ 96</span></bdi> <span>حرفًا في القائمة. <small>تقدير محلي. لا يضمن أن يعرض التطبيق هذه المهارات أو يحمّلها.</small></span></figcaption>
     </figure>
   </header>
 <aside id="works-with" aria-labelledby="works-with-title">
   <svg class="folders" viewBox="0 0 132 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g transform="translate(21 10) rotate(-9 44 40)"><path fill="#ffda39" d="M0 14V5q0-5 5-5h28l8 9h43q5 0 5 5v56H0Z"/><rect y="17" width="89" height="59" rx="4" fill="#fffefa"/><path d="M11 30h44M11 40h33M11 50h47" stroke="#2443e2" stroke-width="4"/></g><g transform="translate(57 39) rotate(6 32 28)"><rect width="63" height="53" rx="4" fill="#2846ed"/><path stroke="white" stroke-width="3" d="M10 13h42M10 23h31M10 33h39"/><path stroke="#ffda39" stroke-width="4" d="M10 43h14"/></g><path d="M109 18l5-9m1 16 10-3M12 83l-8 3m15 4-5 7"/></svg>
   <div>
-  <h2 id="works-with-title">كيف تتوزّع المحارف الـ64؟</h2>
-  <p>يشغل اسما المهارتين والفواصل 27 محرفًا، فيتبقّى 18 محرفًا للوصف الأول و19 للثاني. يعرض الصفّان المخطّطان بالترتيب ما اقتُطع من كل وصف، وهو 16 محرفًا. ترمز النقطة (·) إلى مسافة، والرمز <bdi>↵</bdi> إلى سطر جديد.</p>
+  <h2 id="works-with-title">كيف تتوزّع الحروف الـ64؟</h2>
+  <p>يشمل العدّ الحروف والأرقام والمسافات والرموز. يشغل اسما المهارتين والفواصل 27 حرفًا، فيتبقّى 18 حرفًا للوصف الأول و19 للثاني. يعرض الصفّان المخطّطان بالترتيب ما اقتُطع من كل وصف، وهو 16 حرفًا. ترمز النقطة (·) إلى مسافة، والرمز <bdi>↵</bdi> إلى سطر جديد.</p>
   </div>
 </aside>
   <div class="ruler" aria-hidden="true"><span>بداية القائمة</span><span>مساحة الأوصاف</span></div>
   <div class="content">
 <section class="db-section" id="aha" aria-labelledby="aha-title">
-    <h2 id="aha-title">من ملاحظة الفحص إلى تقدير الإدراج</h2><p>يستخدم هذا التمرين عينات اصطناعية من ملفات SKILL.md. افحص العيّنة الأولى، ثم أضف علامتَي الاقتباس لترى كم يتّسع من الوصف.</p>
+    <h2 id="aha-title">من فحص الوصف إلى تقدير مساحته</h2><p>يستخدم هذا التمرين عيّنات تجريبية من ملفات SKILL.md. افحص العيّنة الأولى، ثم أضف علامتَي الاقتباس لترى كم يتّسع من الوصف.</p>
     <div class="db-lab" id="db-lab">
       <div><label for="db-sample">اختر عيّنة</label>
-        <select id="db-sample"><option value="quotes">وصف يحتاج إلى علامتَي اقتباس</option><option value="fit">وصف يتّسع له الإدراج</option><option value="tight">ميزانية تقتطع جزءًا من الوصف</option></select>
-        <h3 id="db-input-title">ترويسة العيّنة</h3>
+        <select id="db-sample"><option value="quotes">وصف يحتاج إلى علامتَي اقتباس</option><option value="fit">وصف تتّسع له القائمة</option><option value="tight">ميزانية تقتطع جزءًا من الوصف</option></select>
+        <h3 id="db-input-title">بيانات تعريف العيّنة</h3>
         <pre tabindex="0" id="db-input" dir="ltr" aria-labelledby="db-input-title">---
 name: moon-sort
 description: Sort samples: compare moon rocks by color.
 ---</pre>
         <div class="actions"><button type="button" class="button primary" id="db-run" disabled>افحص العيّنة</button><button type="button" class="button" id="db-quote" hidden>أضف علامتَي اقتباس وأعد الفحص</button></div>
-      </div><div class="db-result"><h3>نتيجة العيّنة</h3><div id="db-output" role="status" aria-live="polite" aria-atomic="true"></div><noscript><p>فعّل JavaScript لتشغيل العيّنات الاصطناعية.</p></noscript></div>
+      </div><div class="db-result"><h3>نتيجة العيّنة</h3><div id="db-output" role="status" aria-live="polite" aria-atomic="true"></div><noscript><p>فعّل JavaScript لتشغيل العيّنات التجريبية.</p></noscript></div>
     </div>
     </section>
     <section class="db-section" id="strategy" aria-labelledby="strategy-title"><h2 id="strategy-title">راجع بيانات المهارات قبل تثبيتها</h2>
       <div class="db-cards"><div><h3>لمن صُممت؟</h3><p>لمؤلفي المهارات وفرق المنصات التي تدير مكتبات محلية لمهارات الوكلاء.</p></div>
-<div><h3>ما المهمة؟</h3><p>اكتشاف الأوصاف غير الصالحة، وتقدير مساحة الإدراج، ومراجعة الصياغات المتشابهة قبل وصول المهارة إلى التطبيق.</p></div>
-<div><h3>لماذا الآن؟</h3><p>تختلف ميزانية السياق باختلاف التطبيق. قد يتّسع إدراج لوصف يُقتطع أو يُستبعد في محاكاة إدراج آخر.</p></div>
+<div><h3>ما المهمة؟</h3><p>اكتشاف الأوصاف غير الصالحة، وتقدير المساحة في القائمة، ومراجعة الصياغات المتشابهة قبل وصول المهارة إلى التطبيق.</p></div>
+<div><h3>لماذا الآن؟</h3><p>تختلف ميزانية السياق باختلاف التطبيق. قد يظهر الوصف كاملًا في قائمة تطبيق، ثم يُقتطع أو يُستبعد في تطبيق آخر.</p></div>
 <div><h3>التحرير اليدوي</h3><p>يبقى القرار بيد المؤلف. تضيف DescBudget ملاحظات فحص قابلة للتكرار وأطوالًا تقديرية للمراجعة التالية.</p></div>
-<div><h3>طول الوصف</h3><p>يجب ألا يكون الوصف فارغًا وألا يتجاوز 1,024 محرفًا. وقد يتجاوز الوصف الصالح المساحة المتاحة في القائمة.</p></div>
-<div><h3>حدود الأداة</h3><p>يغطي الفحص مجموعة محددة من صيغ YAML. تقديرات الإدراج لا تثبت اكتشاف المهارة أو تحميلها. تشابه الكلمات إشارة للمراجعة التحريرية.</p></div></div>
-      <h3>كيف تعمل؟</h3><ol class="db-steps"><li>وجّه أداة سطر الأوامر إلى المجلد المحلي الذي يضم مجلدات المهارات.</li><li>ابدأ بمراجعة ملاحظات الفحص. تُستبعد الملفات التي بها أخطاء من التقديرات.</li><li>راجع أطوال الإدراج والكلمات المشتركة، ثم حرّر الأوصاف وأعد الفحص محليًا.</li></ol>
+<div><h3>طول الوصف</h3><p>يجب ألا يكون الوصف فارغًا وألا يتجاوز 1,024 حرفًا. وقد يتجاوز الوصف الصالح المساحة المتاحة في القائمة.</p></div>
+<div><h3>حدود الأداة</h3><p>يغطي الفحص مجموعة محددة من صيغ YAML. تقديرات المساحة لا تثبت اكتشاف المهارة أو تحميلها. تشابه الكلمات إشارة للمراجعة التحريرية.</p></div></div>
+      <h3>كيف تعمل؟</h3><ol class="db-steps"><li>وجّه أداة سطر الأوامر إلى المجلد المحلي الذي يضم مجلدات المهارات.</li><li>ابدأ بمراجعة ملاحظات الفحص. تُستبعد الملفات التي بها أخطاء من التقديرات.</li><li>راجع أطوال الأوصاف والكلمات المشتركة، ثم حرّر الأوصاف وأعد الفحص محليًا.</li></ol>
       <h3>أسئلة شائعة</h3>
-      <details><summary>هل تعدّل ملفاتي؟</summary><p>تقرأ أداة سطر الأوامر البيانات الوصفية المحلية دون تعديل الملفات المدخلة.</p></details><details><summary>لأي تطبيقات تقدّر مساحة الإدراج؟</summary><p>Claude Code وCodex. وتوجد قواعد مستقلة لفحص تكرار الأسماء في تطبيقات أخرى.</p></details><details><summary>هل يعني التشابه أن المهارتين ستتنافسان؟</summary><p>التشابه يلفت النظر إلى صياغة تستحق المراجعة. اختيار المهارة يتوقف على سلوك التطبيق الفعلي.</p></details>
+      <details><summary>هل تعدّل ملفاتي؟</summary><p>تقرأ أداة سطر الأوامر البيانات الوصفية المحلية دون تعديل الملفات المدخلة.</p></details><details><summary>لأي تطبيقات تقدّر المساحة؟</summary><p>Claude Code وCodex. وتوجد قواعد مستقلة لفحص تكرار الأسماء في تطبيقات أخرى.</p></details><details><summary>هل يعني التشابه أن المهارتين ستتنافسان؟</summary><p>التشابه يلفت النظر إلى صياغة تستحق المراجعة. اختيار المهارة يتوقف على سلوك التطبيق الفعلي.</p></details>
     </section>
     <section class="db-section listing-example" id="blue-ocean" aria-labelledby="blue-title">
-      <h2 id="blue-title">جرّب ميزانية الـ64 محرفًا محليًا</h2>
+      <h2 id="blue-title">جرّب ميزانية الـ64 حرفًا محليًا</h2>
       <p>للحصول على نتيجة العدّاد نفسها، أنشئ مجلدًا جديدًا باسم <code dir="ltr">demo-skills/</code>. أنشئ داخله مجلدًا باسم كل مهارة واحفظ فيه العيّنة في ملف <code>SKILL.md</code>.</p>
       <div class="db-cards"><div><h3><bdi>moon-sort</bdi></h3><pre dir="ltr" lang="en">---
 name: moon-sort
@@ -119,23 +119,23 @@ description: Tag each moon rock by sample type.
 name: star-log
 description: Log a star sighting in the journal.
 ---</pre></div></div>
-      <p>شغّل الأمر التالي من المجلد الرئيسي للمشروع. يحدّد هذا المثال ميزانية من 64 محرفًا بدلًا من القيمة الافتراضية لملف <bdi>Codex</bdi>. ينخفض طول كل إدراج من 48 إلى 32 محرفًا.</p>
+      <p>شغّل الأمر التالي من المجلد الرئيسي للمشروع. يحدّد هذا المثال ميزانية من 64 حرفًا بدلًا من القيمة الافتراضية لملف <bdi>Codex</bdi>. ينخفض نصيب كل مهارة من 48 إلى 32 حرفًا.</p>
       <code class="install-command" dir="ltr">python3 -I skills/descbudget/scripts/skill_lint.py ./demo-skills --agent codex --codex-budget-chars 64</code>
-      <p><a href="#works-with">???? ????? ????? ?????????</a></p>
+      <p><a href="#works-with">شاهد كيف توزّعت الحروف</a></p>
     </section>
-<section id="play"><h2>اختصر الوصف وأبقِ الكلمات المهمة</h2><p class="play-copy">اختر صياغة أقصر تتّسع لها القائمة وتُبقي العبارتين المطلوبتين. <a href="./play/index.html">العب في الأركيد</a></p><p>تستغرق الجولة ٧٥ ثانية كحدّ أقصى.</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب الآن</button></div><p class="play-note" id="play-note">هذا تمرين تدريبي بالمحاكاة، وليس نتيجة فحص حقيقية.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><a href="./play/index.html">افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><section class="db-arcade">
-<h2 class="arcade-title">أركيد DescBudget</h2><p>اختر أقصر صياغة صالحة من الخيارات. أبقِ عبارتي التفعيل بالإنجليزية كما هما، مع مراعاة حالة الأحرف. يشمل الحد اسم المهارة ووصفها وخمسة محارف لعلامات الترقيم والمسافات ومحرف السطر الجديد.</p>
+<section id="play"><h2>اختصر الوصف وأبقِ الكلمات المهمة</h2><p class="play-copy">اختر صياغة أقصر تتّسع لها القائمة وتُبقي العبارتين المطلوبتين. <a href="./play/index.html">افتح اللعبة</a></p><p>تستغرق الجولة ٧٥ ثانية كحدّ أقصى.</p><div class="play-actions"><button type="button" class="button primary" data-play-open hidden aria-haspopup="dialog" aria-controls="play-dialog" aria-describedby="play-note">العب الآن</button></div><p class="play-note" id="play-note">هذا تمرين تدريبي بالمحاكاة، وليس نتيجة فحص حقيقية.</p><dialog class="play-dialog" id="play-dialog" aria-label="لعبة التدريب التفاعلية"><div class="play-dialog-bar"><a href="./play/index.html">افتح الصفحة الكاملة</a><button type="button" class="play-close" aria-label="إغلاق">إغلاق</button></div><section class="db-arcade">
+<h2 class="arcade-title">لعبة DescBudget</h2><p>اختر أقصر صياغة صالحة من الخيارات. أبقِ عبارتي التفعيل بالإنجليزية كما هما، مع مراعاة حالة الأحرف. يشمل الحد اسم المهارة ووصفها وخمس خانات لعلامات الترقيم والمسافات ورمز السطر الجديد.</p>
 <div class="hud"><p id="arcade-clock">الوقت المتبقي <bdi id="arcade-time">75</bdi></p><div>الخيارات الصحيحة <bdi id="arcade-score">0</bdi></div></div>
 <div class="controls"><button type="button" id="arcade-start">ابدأ الجولة</button><button type="button" id="arcade-pause" hidden>أوقف مؤقتًا</button></div>
 <section class="board" id="arcade-board" hidden aria-labelledby="arcade-prompt"><h2 id="arcade-prompt" tabindex="-1"></h2><pre id="arcade-snippet" dir="ltr" lang="en"></pre><div id="arcade-choices"></div><p role="status" id="arcade-feedback"></p><button type="button" id="arcade-next" hidden>الوصف التالي</button></section>
-<p role="status" id="arcade-status"></p><p class="note">تمرين اصطناعي. مدة الجولة ٧٥ ثانية وفق قواعد اللعبة. تبقى النتيجة على هذه الصفحة.</p>
-<noscript>فعّل JavaScript لتشغيل العيّنات الاصطناعية.</noscript>
+<p role="status" id="arcade-status"></p><p class="note">تمرين تجريبي. مدة الجولة ٧٥ ثانية وفق قواعد اللعبة. تبقى النتيجة على هذه الصفحة.</p>
+<noscript>فعّل JavaScript لتشغيل العيّنات التجريبية.</noscript>
 </section></dialog></section>
 
     <section class="section-split" id="how">
       <div>
         <h2 id="bench">مختبر الميزانية</h2>
-        <p class="note" id="bench-model">مثال خيالي يستند إلى نموذج توضيحي. لا يقيس هذا النموذج أداء أي عميل.</p>
+        <p class="note" id="bench-model">مثال خيالي يستند إلى نموذج توضيحي. لا يقيس هذا النموذج أداء أي تطبيق.</p>
         <p class="note" id="bench-help">يعدّ النموذج نقاط ترميز يونيكود في وصف واحد ضمن نافذة خيالية، ويقتطع النص عند أصغر الحدّين.</p>
       </div>
       <div class="bench">
@@ -144,17 +144,17 @@ description: Log a star sighting in the journal.
             <label for="description">وصف مهارة خيالية</label>
             <textarea id="description" rows="3" dir="auto" spellcheck="false">صنّف صخور القمر حسب اللون وسجّل كل عيّنة في سجل المرصد.</textarea>
           </div>
-          <div><label for="context">نافذة السياق (بالمحارف)</label><bdi dir="ltr"><input id="context" type="number" min="1" step="1" required value="100"></bdi></div>
-          <div><label for="limit">حدّ الاقتطاع (بالمحارف)</label><bdi dir="ltr"><input id="limit" type="number" min="0" step="1" required value="40"></bdi></div>
+          <div><label for="context">نافذة السياق (بعدد الحروف)</label><bdi dir="ltr"><input id="context" type="number" min="1" step="1" required value="100"></bdi></div>
+          <div><label for="limit">حدّ الاقتطاع (بعدد الحروف)</label><bdi dir="ltr"><input id="limit" type="number" min="0" step="1" required value="40"></bdi></div>
         </fieldset>
         <div class="gauge" id="bench-gauge" aria-hidden="true">
           <span class="overflow-fill"></span><span class="cut"></span>
         </div>
         <div class="gauge-key" id="bench-key" aria-hidden="true"><span>ضمن الميزانية</span><span>│ موضع الاقتطاع</span><span>▧ النص الزائد</span></div>
         <div class="readout" id="bench-readout" aria-live="polite" aria-atomic="true"
-          data-fits="يتّسع النص بالكامل ({fits} محرفًا). موضع الاقتطاع عند {cutoff}." data-over="عدد المحارف ضمن الحدّ {fits}، وعدد المحارف المقتطعة {over}. موضع الاقتطاع عند {cutoff}." data-invalid="أدخل عددًا صحيحًا موجبًا لنافذة السياق وعددًا صحيحًا غير سالب لحدّ الاقتطاع.">
-          <p>عدد المحارف <bdi class="digits" id="bench-count" dir="ltr">55</bdi></p>
-          <p id="bench-summary">عدد المحارف ضمن الحدّ <bdi dir="ltr">40</bdi>، وعدد المحارف المقتطعة <bdi dir="ltr">15</bdi>. موضع الاقتطاع عند <bdi dir="ltr">40</bdi>.</p>
+          data-fits="يتّسع النص بالكامل ({fits} حرفًا). موضع الاقتطاع عند {cutoff}." data-over="عدد الحروف ضمن الحدّ {fits}، وعدد الحروف المقتطعة {over}. موضع الاقتطاع عند {cutoff}." data-invalid="أدخل عددًا صحيحًا موجبًا لنافذة السياق وعددًا صحيحًا غير سالب لحدّ الاقتطاع.">
+          <p>عدد الحروف <bdi class="digits" id="bench-count" dir="ltr">55</bdi></p>
+          <p id="bench-summary">عدد الحروف ضمن الحدّ <bdi dir="ltr">40</bdi>، وعدد الحروف المقتطعة <bdi dir="ltr">15</bdi>. موضع الاقتطاع عند <bdi dir="ltr">40</bdi>.</p>
           <p id="window-note" hidden>يُقيَّد حدّ الاقتطاع بحجم نافذة السياق.</p>
         </div>
         <noscript><p class="note">فعّل جافاسكربت لتعديل المثال الثابت.</p></noscript>
@@ -166,9 +166,9 @@ description: Log a star sighting in the journal.
         <thead><tr><th scope="col">الفحص</th><th scope="col">ما تبحث عنه الأداة</th></tr></thead>
         <tbody>
           <tr><th scope="row">ملف المهارة</th><td>غياب ملف <bdi dir="ltr"><code>SKILL.md</code></bdi> من مجلد مهارة فرعي مباشر وظاهر.</td></tr>
-          <tr><th scope="row">الترويسة</th><td>أخطاء في صياغة <bdi>YAML</bdi> أو صيغ خارج النطاق المدعوم.</td></tr>
+          <tr><th scope="row">بيانات التعريف</th><td>أخطاء في صياغة <bdi>YAML</bdi> أو صيغ خارج النطاق المدعوم.</td></tr>
           <tr><th scope="row">الاسم</th><td>حروف لاتينية صغيرة وأرقام وشرطات مفردة للفصل بينها. يجب أن يطابق الاسم اسم المجلد.</td></tr>
-          <tr><th scope="row">الوصف</th><td>نص غير فارغ لا يزيد على <bdi dir="ltr">1,024</bdi> محرفًا. تتطلّب بعض مواضع النقطتين أو علامة <bdi>#</bdi> وضع النص بين علامتي اقتباس.</td></tr>
+          <tr><th scope="row">الوصف</th><td>نص غير فارغ لا يزيد على <bdi dir="ltr">1,024</bdi> حرفًا. تتطلّب بعض مواضع النقطتين أو علامة <bdi>#</bdi> وضع النص بين علامتي اقتباس.</td></tr>
           <tr><th scope="row">تعارض الأسماء</th><td>استخدم <bdi dir="ltr"><code>--user-root</code></bdi> لمقارنة الأسماء التي اجتازت الفحص في مجلدي المستخدم والمشروع.</td></tr>
           <tr><th scope="row">تشابه الأوصاف</th><td>تعرض الأداة أزواج الأوصاف التي تتشارك كلمات وتبلغ حدّ التشابه المطلوب. اختبر اختيار المهارة في التطبيق نفسه.</td></tr>
         </tbody>
@@ -177,11 +177,11 @@ description: Log a star sighting in the journal.
     <section class="section-split" id="agents">
       <div id="limits">
         <h2 id="clients-heading">ملفات التطبيقات وحدود التقدير</h2>
-        <p class="note">تعتمد هذه الملفات على تقديرات محلية وقواعد مرفقة بالأداة. تحقّق من التثبيت والإدراج وتعارض الأسماء في تطبيقك.</p>
+        <p class="note">تعتمد هذه الملفات على تقديرات محلية وقواعد مرفقة بالأداة. تحقّق من التثبيت والظهور في القائمة وتعارض الأسماء في تطبيقك.</p>
         <p class="note">يعتمد تقدير <bdi>Claude Code</bdi> على حقل <bdi dir="ltr"><code>description</code></bdi>، بينما يشمل الحدّ الموثّق حقل <bdi dir="ltr"><code>when_to_use</code></bdi> أيضًا.</p>
       </div>
       <div class="db-table-scroll" tabindex="0" role="region" aria-labelledby="clients-heading"><table aria-labelledby="clients-heading">
-        <thead><tr><th scope="col">العميل</th><th scope="col">نموذج القائمة</th><th scope="col">سند قاعدة تعارض الأسماء</th></tr></thead>
+        <thead><tr><th scope="col">التطبيق</th><th scope="col">نموذج القائمة</th><th scope="col">سند قاعدة تعارض الأسماء</th></tr></thead>
         <tbody>
           <tr><th scope="row"><bdi dir="ltr">Claude Code</bdi></th><td>تقدير جزئي</td><td>رسمي</td></tr>
           <tr><th scope="row"><bdi dir="ltr">Codex</bdi></th><td>تقدير جزئي</td><td>رسمي</td></tr>
