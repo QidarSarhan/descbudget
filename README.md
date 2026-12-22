@@ -2,7 +2,7 @@
 
 Lint Agent Skill frontmatter and estimate skill-listing space with a local, standard-library Python CLI.
 
-**Status** · [v0.1.1 — public release](https://github.com/QidarSarhan/descbudget/releases/tag/v0.1.1)
+**v0.2.0** · [Release notes](https://github.com/QidarSarhan/descbudget/releases/tag/v0.2.0)
 
 [العربية](README.ar.md) · [Website](https://QidarSarhan.github.io/descbudget/) · [Arabic site](https://QidarSarhan.github.io/descbudget/ar/) · [![skills.sh](https://skills.sh/b/QidarSarhan/descbudget)](https://skills.sh/QidarSarhan/descbudget)
 
@@ -26,7 +26,7 @@ Lint Agent Skill frontmatter and estimate skill-listing space with a local, stan
 - **Estimate listing space.** Compare full and listed character counts for each skill.
 - **Review trigger wording.** Find descriptions with shared tokens for editorial review.
 
-> Review changes to skill descriptions alongside their estimated listing cost.
+> Check each skill’s description, then estimate the space its entry takes in your client’s list.
 
 ## Come build with us, no stress
 
@@ -56,7 +56,21 @@ python3 -I skills/descbudget/scripts/skill_lint.py ./skills --context-tokens 128
 
 On Windows, use `py -3 -I` with the same script path and arguments. The scanner reads `SKILL.md` from immediate, visible child directories, skips symlinked child directories, and reports a missing `SKILL.md` as a lint finding. It excludes skills with lint errors from budget and overlap calculations. It makes no network requests, modifies no input files, and executes no scanned content.
 
-The Claude Code estimate applies the 1,536-character description cap to the scanned description. Skill names and separators count toward the total listing budget. See the [CLI and evidence reference](skills/descbudget/references/cli.md) for the supported YAML subset, simulation arithmetic, and override flags.
+### What counts toward the list?
+
+**Codex CLI 0.176.0+ lists names and locations only. Descriptions are not listed by default.** The scanner still validates descriptions and compares their wording. It assumes each skill lives at `~/.agents/skills/NAME/SKILL.md`. Pass `--codex-location-prefix DIR` to count the actual installation prefix.
+
+To model 0.175.0 or a client with descriptions enabled, add `--codex-descriptions`. To enable them in Codex itself, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex.
+
+```sh
+python3 -I skills/descbudget/scripts/skill_lint.py ./skills --agent codex --codex-location-prefix /opt/skills --codex-descriptions
+```
+
+The initial list gets up to 2% of the context window, or 8,000 characters when the window is unknown. Use `--codex-max-context-tokens N` to model `skills.max_context_tokens`, capped at 10,000 tokens. The estimate assumes four characters per token. Codex shortens any listed descriptions first. If names and locations still exceed the budget, it omits skills and warns.
+
+**Claude Code** uses a 1% estimate. Names and separators count toward the total. The scanner applies the 1,536-character cap to `description` alone. Claude also counts `when_to_use` and uses invocation history to decide which descriptions to drop. See the [CLI reference](skills/descbudget/references/cli.md) for the offline allocation method, supported YAML and overrides.
+
+Sources checked on 2026-12-22 include [OpenAI’s skill guide](https://learn.chatgpt.com/docs/build-skills) and [Claude Code’s skill guide](https://code.claude.com/docs/en/skills).
 
 | Exit | Meaning |
 | --- | --- |

@@ -159,9 +159,10 @@ class CollisionTests(unittest.TestCase):
         self.assertNotIn("collisions", report)
 
     def test_strict_fails_on_truncated_or_dropped_skills(self):
-        for budget, status in (("12", "truncated"), ("0", "dropped")):
+        header = len("- example (file: ~/.agents/skills/example/SKILL.md)\n")
+        for budget, status in ((str(header + 3), "truncated"), ("0", "dropped")):
             with self.subTest(status=status):
-                flags = ("--agent", "codex", "--codex-budget-chars", budget)
+                flags = ("--agent", "codex", "--codex-descriptions", "--codex-budget-chars", budget)
                 code, report = self.invoke(*flags)
                 self.assertEqual(code, 0)
                 self.assertEqual(report["agents"]["codex"]["simulation"]["counts"][status], 1)

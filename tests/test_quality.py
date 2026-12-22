@@ -149,7 +149,7 @@ class SkillTextTriggersNoScanner(unittest.TestCase):
 
     def test_skill_links_only_to_known_docs_hosts(self):
         """No URL is fetched by the skill; links in docs must be https and listed here."""
-        allowed = re.compile(r"^https://(code\.claude\.com|docs\.[a-z0-9.-]+|developers?\.[a-z0-9.-]+|[a-z0-9.-]*(paymob|fawry|zatca|eta\.gov|c4model|adr\.github|postgresql|cheatsheetseries\.owasp|owasp|laravel|agentskills)[a-z0-9.-]*)(/|$)")
+        allowed = re.compile(r"^https://(learn\.chatgpt\.com|code\.claude\.com|docs\.[a-z0-9.-]+|developers?\.[a-z0-9.-]+|[a-z0-9.-]*(paymob|fawry|zatca|eta\.gov|c4model|adr\.github|postgresql|cheatsheetseries\.owasp|owasp|laravel|agentskills)[a-z0-9.-]*)(/|$)")
         bad = []
         for path in _files(SKILL, (".md", ".py", ".json")):
             for url in re.findall(r"https?://[^\s)>\"'`]+", _read(path)):

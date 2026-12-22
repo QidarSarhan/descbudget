@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-22
+
+- Model the Codex CLI 0.176.0+ initial list using names and locations. Descriptions remain required for linting and overlap checks. Use `--codex-descriptions` for 0.175.0 or clients with descriptions enabled.
+- Show the assumed `~/.agents/skills` prefix and accept `--codex-location-prefix DIR` for installed paths. Report locations in JSON and warn when whole skills no longer fit.
+- Add `--codex-max-context-tokens` for the custom token budget, capped at 10,000. Keep the character override and Claude Code calculation unchanged.
+- Refresh the English and Arabic guides and record the documentation checks from 2026-12-22.
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

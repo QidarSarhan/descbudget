@@ -10,20 +10,33 @@ Supported YAML is a top-level mapping with bare keys and single-line plain or qu
 
 ## Budget inputs
 
-- `--context-tokens N` sets the window size. Omit it or pass zero to use the profile without a supplied context size.
-- `--chars-per-token N` adjusts the positive integer conversion factor. The estimate uses an assumed four characters per token. Supply a value measured for your language and model.
-- `--claude-code-budget-chars N` and `--codex-budget-chars N` replace the corresponding total budget.
-- `--claude-entry-cap-chars N` replaces Claude Code's description cap. A zero cap allows headers only. A zero total budget allows no entries.
-- `--agent claude-code` or `--agent codex` narrows the report. Repeat to select both profiles.
+Use `--agent codex` or `--agent claude-code` to select one profile. By default the CLI reports both. `--context-tokens N` supplies the model window. Omit it or pass zero for an unknown window. `--chars-per-token N` sets a positive conversion factor, assumed to be four. The model multiplies the window by this factor, applies the profile percentage and rounds down to whole characters. All counts are Unicode code points.
 
-| Profile | Inputs from vendor docs | Estimate status |
-| --- | --- | --- |
-| Claude Code | About 1% of context (`skillListingBudgetFraction`) and a 1,536-character cap (`skillListingMaxDescChars`) on the combined `description` and `when_to_use` text. Supply context or an explicit total to simulate. | PARTIAL |
-| Codex | About 2% of context when known, otherwise about 8,000 characters. | PARTIAL |
+### Codex CLI
 
-The numeric inputs above are partially documented. The listing estimate uses the local format, conversion and allocation rules below. Run the simulator on your skill directory and compare the result with the list shown by your client. The 1,024-character Agent Skills description limit is PARTIAL. [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code settings](https://code.claude.com/docs/en/settings-reference#skilllistingbudgetfraction), [Codex skills](https://developers.openai.com/codex/skills)
+Starting with 0.176.0, the initial list contains names and locations only. **Descriptions are not listed by default.** They remain required in `SKILL.md` and still participate in lint and overlap checks. The instructions loaded after selection are outside this budget.
 
-The model counts Unicode code points in `- NAME: DESCRIPTION\n`, including five separator characters and the name. It converts a known context window to characters before applying the percentage and rounding down. It reserves each name and its separators in folder-name order when they fit, then divides remaining characters across scanned descriptions up to the description cap. The model counts only `description` toward the description cap. It omits `when_to_use`, so estimates for skills that use that field can be understated for Claude Code, which caps the combined text. Smaller description demands are satisfied first. Integer remainders follow ascending demand and then folder-name order, with the later entry receiving the remainder. Rows show included, truncated or dropped along with unbounded and modeled character counts. An entry can fit as a name alone. Paths, wrapper messages, runtime settings, discovery scope and agent-specific ordering can change actual listing behavior. The simulation cannot prove if an agent will list or load a skill.
+- `--codex-location-prefix DIR` sets the installed parent directory of the skill folders. The default `~/.agents/skills` is a literal assumption. Use the actual prefix for a closer estimate. The scanner neither expands `~` nor reads that directory. It appends the validated name and `SKILL.md` using the prefix’s slash style.
+- `--codex-descriptions` models 0.175.0 or a client restarted after setting `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`. The estimator never reads or changes that file.
+- The default budget is up to 2% of the context window, or 8,000 **characters** if the window is unknown. `--codex-max-context-tokens N` models `skills.max_context_tokens`. A positive override replaces the default and is capped at 10,000 **tokens** before conversion. `--codex-budget-chars N` is a separate simulation override in characters, including zero. Choose at most one override.
+
+The estimated line is `- NAME (file: DIR/NAME/SKILL.md)\n`. When enabled, the description adds `: DESCRIPTION` immediately after the first name. The separator only appears when at least one description character fits. Codex shortens descriptions first, then omits skills and warns if the list still exceeds the budget. The simulation reserves complete names and locations before sharing space for descriptions. Omitting descriptions by default counts as `included` when the header fits. It never triggers `--strict` on its own.
+
+The Codex JSON profile reports `descriptions_listed`, `location_prefix` and `location_prefix_assumed`. Each row includes its modeled `location`. A `warning` appears on the profile if any skill is dropped.
+
+[OpenAI skill guide](https://learn.chatgpt.com/docs/build-skills) and [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), checked 2026-12-22.
+
+### Claude Code
+
+The profile uses 1% of the window. Supply a window or `--claude-code-budget-chars N` to simulate. The modeled line is `- NAME: DESCRIPTION\n`, including five separators. `--claude-entry-cap-chars N` overrides the default 1,536-character cap. Zero allows only headers. A zero total budget allows no entries.
+
+Claude Code caps `description` and `when_to_use` together. This scanner counts only `description` and can understate usage. The client keeps names and removes descriptions in order of least use when the list overflows. The offline model has no usage history and retains its shared allocation method, which can also drop names under a very small budget.
+
+[Claude Code skills](https://code.claude.com/docs/en/skills), checked 2026-12-22. See also [Claude Code settings](https://code.claude.com/docs/en/settings-reference#skilllistingbudgetfraction).
+
+### How to read the estimates
+
+Both profiles are marked PARTIAL. Formatting, token conversion and allocation are estimates. In folder-name order the simulator reserves each header that fits. It divides the balance among selected entries, satisfying smaller requests first. Ties follow scan order, with integer remainders going to later entries. Each row compares the complete line in the chosen mode (`full_chars`) with the allocation (`listed_chars`). The totals are `requested_chars` and `total_chars`. The status is `included`, `truncated` or `dropped`. Compare the result against the client’s actual list. Wrappers, location aliases, discovery scope, configuration and order can change the outcome.
 
 ## Same-name collisions
 

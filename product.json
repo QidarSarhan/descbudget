@@ -77,7 +77,8 @@
     "codex": {
       "status": "PARTIAL",
       "sources": [
-        "https://developers.openai.com/codex/skills"
+        "https://learn.chatgpt.com/docs/build-skills",
+        "https://learn.chatgpt.com/docs/config-file/config-reference"
       ],
       "test": "tests/test_requirements.py::Requirements::test_budget_profiles_and_overrides"
     },
@@ -131,7 +132,7 @@
         "detail": "Find descriptions with shared tokens for editorial review."
       }
     ],
-    "motivation": "Review changes to skill descriptions alongside their estimated listing cost."
+    "motivation": "Check each skill’s description, then estimate the space its entry takes in your client’s list."
   },
   "story_ar": {
     "problem": "قد تمنع الترويسة غير الصالحة اكتشاف المهارة، وتستهلك القوائم الطويلة مساحة من السياق.",
@@ -151,7 +152,7 @@
         "detail": "يعرض الكلمات المشتركة بين الأوصاف لتسهيل مراجعتها."
       }
     ],
-    "motivation": "راجع وصف كل مهارة مع تقدير مقدار المساحة التي يشغلها في القائمة."
+    "motivation": "راجع وصف كل مهارة، ثم قدّر المساحة التي تشغلها المهارة في قائمة التطبيق الذي تستخدمه."
   },
   "brand": {
     "background": "#1A1F2B",

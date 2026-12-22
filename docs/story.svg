@@ -43,5 +43,5 @@
 <text x="967" y="492" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">shared tokens for editorial</text>
 <text x="967" y="512" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">review.</text>
 <rect x="60" y="566" width="1160" height="72" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="0"/>
-<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Review changes to skill descriptions alongside their estimated listing cost.</text>
+<text x="90" y="610" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Check each skill’s description, then estimate the space its entry takes in your client’s list.</text>
 </svg>

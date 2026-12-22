@@ -336,13 +336,24 @@ def overlaps(skills, threshold):
     return findings
 
 
-def simulate(skills, budget, entry_cap):
-    """Count '- NAME: DESCRIPTION\n' and allocate remaining space evenly."""
-    headers = [len(skill.name) + 5 for skill in skills]
-    demand = [
-        len(skill.description) if entry_cap is None else min(len(skill.description), entry_cap)
-        for skill in skills
-    ]
+def codex_location(prefix, name):
+    """Model a literal installed path independently of the scanning host."""
+    sep = "\\" if prefix.rfind("\\") > prefix.rfind("/") else "/"
+    return sep.join((prefix.rstrip("/\\"), name, "SKILL.md"))
+
+
+def simulate(skills, budget, entry_cap, *, location_prefix=None, descriptions=True):
+    """Reserve complete headers before sharing space for optional text."""
+    locations = None
+    if location_prefix is None:
+        headers = [len(f"- {s.name}: \n") for s in skills]
+        separator = 0
+    else:
+        locations = [codex_location(location_prefix, s.name) for s in skills]
+        headers = [len(f"- {s.name} (file: {path})\n") for s, path in zip(skills, locations)]
+        separator = len(": ")
+    requested = [len(s.description) + separator if descriptions else 0 for s in skills]
+    demand = requested if entry_cap is None else [min(n, entry_cap + separator) for n in requested]
     remaining = budget
     selected = []
     for i, header in enumerate(headers):
@@ -354,17 +365,20 @@ def simulate(skills, budget, entry_cap):
     order = sorted(selected, key=lambda i: (demand[i], i))
     for offset, i in enumerate(order):
         share = remaining // (len(order) - offset)
-        allocations[i] = min(share, demand[i])
+        # Do not allocate a colon and space without any description text.
+        allocations[i] = min(share, demand[i]) if share > separator else 0
         remaining -= allocations[i]
 
     rows = []
     counts = {"included": 0, "truncated": 0, "dropped": 0}
     for i, skill in enumerate(skills):
-        full = headers[i] + len(skill.description)
+        full = headers[i] + requested[i]
         used = headers[i] + allocations[i] if i in allocations else 0
         status = "dropped" if not used else "truncated" if used < full else "included"
         counts[status] += 1
         rows.append({"name": skill.name, "status": status, "full_chars": full, "listed_chars": used})
+        if locations is not None:
+            rows[-1]["location"] = locations[i]
     return {"total_chars": sum(row["listed_chars"] for row in rows),
             "requested_chars": sum(row["full_chars"] for row in rows), "counts": counts, "skills": rows}
 
@@ -431,6 +445,12 @@ def report(args, rules):
         rule = rules[agent]
         budget = getattr(args, agent.replace("-", "_") + "_budget_chars", None)
         basis = "override"
+        if agent == "codex" and args.codex_max_context_tokens is not None:
+            tokens = min(args.codex_max_context_tokens, rule["max_context_tokens_cap"])
+            budget = tokens * args.chars_per_token
+            basis = f"skills.max_context_tokens = {tokens}"
+            if tokens < args.codex_max_context_tokens:
+                basis += f" (capped from {args.codex_max_context_tokens})"
         if budget is None and args.context_tokens:
             budget = args.context_tokens * args.chars_per_token * rule["context_percent"] // 100
             basis = "context estimate"
@@ -441,11 +461,24 @@ def report(args, rules):
         cap_overridden = agent == "claude-code" and args.claude_entry_cap_chars is not None
         if cap_overridden:
             cap = args.claude_entry_cap_chars
-        agents[agent] = {
+        estimate = {
             "rule": rule, "budget_basis": basis, "budget_chars": budget, "entry_cap_chars": cap,
             "entry_cap_overridden": cap_overridden,
-            "simulation": None if budget is None else simulate(skills, budget, cap),
         }
+        prefix = None
+        descriptions = True
+        if agent == "codex":
+            prefix = args.codex_location_prefix or rule["assumed_location_prefix"]
+            descriptions = args.codex_descriptions
+            estimate.update(location_prefix=prefix, location_prefix_assumed=args.codex_location_prefix is None,
+                            descriptions_listed=descriptions)
+        simulation = None
+        if budget is not None:
+            simulation = simulate(skills, budget, cap, location_prefix=prefix, descriptions=descriptions)
+            if agent == "codex" and simulation["counts"]["dropped"]:
+                estimate["warning"] = "Some skills may be omitted because their names and locations do not fit."
+        estimate["simulation"] = simulation
+        agents[agent] = estimate
     result = {"issues": issues, "agents": agents, "overlaps": overlaps(skills, args.overlap_threshold),
             "context_tokens": args.context_tokens or None, "chars_per_token": args.chars_per_token,
             "overlap_threshold": float(args.overlap_threshold), "allocation_evidence": "Estimate based on the local allocation model",
@@ -473,9 +506,20 @@ def print_report(result):
         if simulation is None:
             print("  Supply context tokens or an explicit character budget.")
             continue
+        if agent == "codex":
+            if estimate["descriptions_listed"]:
+                print("  Codex CLI with descriptions enabled (also models 0.175.0).")
+            else:
+                print("  Codex CLI 0.176.0+ lists names and locations only. Descriptions are not listed by default.")
+            source = "assumed" if estimate["location_prefix_assumed"] else "supplied"
+            print(f'  Location prefix ({source}): {estimate["location_prefix"]}')
+        cap = estimate["entry_cap_chars"]
+        cap_text = "" if cap is None else f", description cap {cap}"
         print(f'  {simulation["total_chars"]}/{estimate["budget_chars"]} chars listed '
-              f'({simulation["requested_chars"]} before limits, description cap {estimate["entry_cap_chars"]})')
+              f'({simulation["requested_chars"]} before limits{cap_text})')
         print("  {included} included, {truncated} truncated, {dropped} dropped".format(**simulation["counts"]))
+        if estimate.get("warning"):
+            print(f'  Warning: {estimate["warning"]}')
         for row in simulation["skills"]:
             print("  {name}: {status} ({listed_chars}/{full_chars} chars)".format(**row))
     for pair in result["overlaps"]:
@@ -497,7 +541,15 @@ def main(argv=None):
     parser.add_argument("--agent", choices=("claude-code", "codex"), action="append")
     parser.add_argument("--claude-code-budget-chars", type=nonnegative)
     parser.add_argument("--claude-entry-cap-chars", type=nonnegative, help="Claude Code description cap")
-    parser.add_argument("--codex-budget-chars", type=nonnegative)
+    parser.add_argument("--codex-descriptions", action="store_true",
+                        help="include descriptions as in Codex CLI 0.175.0 or with omit_skill_descriptions = false "
+                             "(0.176.0+ lists only names and locations by default)")
+    parser.add_argument("--codex-location-prefix", metavar="DIR",
+                        help="installed skills directory used to estimate DIR/NAME/SKILL.md")
+    codex_budget = parser.add_mutually_exclusive_group()
+    codex_budget.add_argument("--codex-budget-chars", type=nonnegative, help="simulation budget in characters")
+    codex_budget.add_argument("--codex-max-context-tokens", type=nonnegative,
+                              help="model skills.max_context_tokens (positive, capped at 10,000 tokens)")
     parser.add_argument("--overlap-threshold", type=bounded_fraction, default=Fraction(3, 5))
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--user-root", type=Path, help="compare against this user skill directory for all collision agents")
@@ -505,6 +557,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not args.chars_per_token:
         parser.error("--chars-per-token must be positive")
+    if args.codex_max_context_tokens == 0:
+        parser.error("--codex-max-context-tokens must be positive")
+    if args.codex_location_prefix is not None and (
+            not args.codex_location_prefix.strip() or not args.codex_location_prefix.isprintable()):
+        parser.error("--codex-location-prefix must be a nonblank printable path")
     try:
         rules = json.loads(read_input(RULES_PATH))
         result = report(args, rules)

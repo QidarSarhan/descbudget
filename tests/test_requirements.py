@@ -218,6 +218,92 @@ class Requirements(unittest.TestCase):
         self.assertEqual(list(profiles), ["codex"])
         self.assertEqual(profiles["codex"]["simulation"]["total_chars"], 0)
 
+    def test_codex_default_counts_location_and_keeps_description_checks(self):
+        self.add("a", "name: a\ndescription: " + "x" * 1024)
+        size = len("- a (file: ~/.agents/skills/a/SKILL.md)\n")
+        flags = ("--agent", "codex", "--codex-budget-chars", str(size), "--strict")
+        code, output = self.invoke(*flags)
+        self.assertEqual(code, 0)
+        profile = json.loads(output)["agents"]["codex"]
+        self.assertFalse(profile["descriptions_listed"])
+        self.assertTrue(profile["location_prefix_assumed"])
+        self.assertEqual(profile["location_prefix"], "~/.agents/skills")
+        self.assertEqual(profile["simulation"]["skills"], [
+            {"name": "a", "status": "included", "full_chars": size, "listed_chars": size,
+             "location": "~/.agents/skills/a/SKILL.md"}])
+        self.assertEqual(profile["simulation"]["requested_chars"], size)
+        with redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(lint.main([str(self.root), *flags]), 0)
+        self.assertIn("descriptions are not listed by default", stdout.getvalue().lower())
+        self.assertIn("assumed", stdout.getvalue().lower())
+        self.add("a", "name: a")
+        self.assertEqual(self.invoke(*flags)[0], 1)
+
+    def test_codex_prefix_and_description_mode_leave_claude_unchanged(self):
+        self.add("example", "name: example\ndescription: review")
+        flags = ("--context-tokens", "128000")
+        baseline = json.loads(self.invoke(*flags)[1])["agents"]
+        for prefix, path in (("/opt/مهارات/", "/opt/مهارات/example/SKILL.md"),
+                             ("D:\\skills\\", "D:\\skills\\example\\SKILL.md"),
+                             ("/", "/example/SKILL.md")):
+            with self.subTest(prefix=prefix):
+                agents = json.loads(self.invoke(*flags, "--codex-location-prefix", prefix,
+                                                "--codex-descriptions")[1])["agents"]
+                self.assertEqual(agents["claude-code"], baseline["claude-code"])
+                self.assertEqual(agents["claude-code"]["simulation"]["total_chars"], 18)
+                profile = agents["codex"]
+                self.assertTrue(profile["descriptions_listed"])
+                self.assertFalse(profile["location_prefix_assumed"])
+                self.assertEqual(profile["simulation"]["skills"][0]["location"], path)
+                self.assertEqual(profile["simulation"]["total_chars"],
+                                 len(f"- example: review (file: {path})\n"))
+
+    def test_codex_shortens_before_omitting_and_warns(self):
+        for name in ("a", "b"):
+            self.add(name, f"name: {name}\ndescription: review")
+        header = len("- a (file: /skills/a/SKILL.md)\n")
+        flags = ("--agent", "codex", "--codex-location-prefix", "/skills", "--strict")
+        for extra, truncated, dropped in ((16, 0, 0), (8, 2, 0), (0, 2, 0), (-1, 0, 1)):
+            with self.subTest(extra=extra):
+                code, output = self.invoke(*flags, "--codex-descriptions",
+                                           "--codex-budget-chars", str(2 * header + extra))
+                profile = json.loads(output)["agents"]["codex"]
+                self.assertEqual(code, int(bool(truncated or dropped)))
+                sim = profile["simulation"]
+                self.assertEqual(sim["counts"]["truncated"], truncated)
+                self.assertEqual(sim["counts"]["dropped"], dropped)
+                self.assertEqual(bool(profile.get("warning")), bool(dropped))
+                self.assertLessEqual(sim["total_chars"], 2 * header + extra)
+        with redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(lint.main([str(self.root), *flags, "--codex-budget-chars",
+                                        str(header - 1)]), 1)
+        self.assertIn("warning", stdout.getvalue().lower())
+        self.assertIn("0 truncated, 2 dropped", stdout.getvalue())
+
+    def test_codex_omits_separator_when_no_description_text_fits(self):
+        self.add("x", "name: x\ndescription: abc")
+        header = len("- x (file: ~/.agents/skills/x/SKILL.md)\n")
+        for extra, listed in ((1, 0), (2, 0), (3, 3), (5, 5)):
+            with self.subTest(extra=extra):
+                _, output = self.invoke("--codex-descriptions", "--codex-budget-chars", str(header + extra))
+                sim = json.loads(output)["agents"]["codex"]["simulation"]
+                self.assertEqual(sim["requested_chars"], header + 5)
+                self.assertEqual(sim["total_chars"], header + listed)
+
+    def test_codex_custom_token_budget(self):
+        for tokens, expected in ((1, 3), (10000, 30000), (10001, 30000)):
+            profiles = json.loads(self.invoke("--codex-max-context-tokens", str(tokens),
+                                              "--context-tokens", "1000", "--chars-per-token", "3")[1])["agents"]
+            self.assertEqual(profiles["codex"]["budget_chars"], expected)
+            self.assertEqual(profiles["claude-code"]["budget_chars"], 30)
+        for flags in (("--codex-max-context-tokens", "0"), ("--codex-max-context-tokens", "-2"),
+                      ("--codex-max-context-tokens", "10", "--codex-budget-chars", "40"),
+                      ("--codex-location-prefix", " ")):
+            with self.subTest(flags=flags), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as caught:
+                    self.invoke(*flags)
+                self.assertEqual(caught.exception.code, 2)
+
     def test_overlap_threshold(self):
         skills = [lint.Skill("a", "Deploy INDEXES indexes"), lint.Skill("b", "deploy indexes safely"),
                   lint.Skill("c", "!!!!"), lint.Skill("d", "")]
@@ -237,7 +323,7 @@ class Requirements(unittest.TestCase):
         result = json.loads(output)
         self.assertEqual(result["overlaps"][0]["skills"], ["alpha", "zeta"])
         self.assertEqual([row["status"] for row in result["agents"]["codex"]["simulation"]["skills"]],
-                         ["truncated", "dropped"])
+                         ["dropped", "dropped"])
         self.assertEqual(self.invoke("--agent", "codex", "--codex-budget-chars", "12"), (code, output))
         self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
 

@@ -10,6 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Facts(unittest.TestCase):
+    def test_codex_evidence_and_documented_options(self):
+        rules = json.loads(lint.RULES_PATH.read_text(encoding="utf-8"))
+        url = "https://learn.chatgpt.com/docs/build-skills"
+        self.assertIn(url, rules["codex"]["sources"])
+        for rule in rules.values():
+            self.assertEqual(rule["checked_on"], "2026-12-22")
+        for name in ("README.md", "README.ar.md", "skills/descbudget/references/cli.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for term in (url, "0.176.0", "--codex-descriptions", "--codex-location-prefix",
+                         "--codex-max-context-tokens", "omit_skill_descriptions = false"):
+                self.assertIn(term, text)
+
     def test_facts_match_runtime(self):
         product = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
         facts = {key: item["value"] for key, item in product["facts"].items()}
