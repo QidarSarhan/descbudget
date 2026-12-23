@@ -10,17 +10,17 @@ Lint Agent Skill frontmatter and estimate skill-listing space with a local, stan
 
 ![DescBudget animated overview](docs/hero-animated.svg)
 
-## Problem, gap, solution, value
+## Check what fits in a skill list
 
-![Problem, gap, solution, value: DescBudget](docs/story.svg)
+![Check what fits in a skill list: DescBudget](docs/story.svg)
 
 **The problem.** A malformed skill description can prevent discovery, and long listings consume context.
 
-**The gap.** Agent budgets differ and similar descriptions make trigger wording harder to distinguish.
+**Context.** Agent budgets differ and similar descriptions make trigger wording harder to distinguish.
 
-**The solution.** DescBudget checks local skill metadata and models the listing before installation.
+**How it works.** DescBudget checks local skill metadata and models the listing before installation.
 
-**The value:**
+**Results:**
 
 - **Catch malformed descriptions.** Flag colon and hash patterns that need quoting.
 - **Estimate listing space.** Compare full and listed character counts for each skill.
